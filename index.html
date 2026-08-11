@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NATURAL GAINZ // Pro Athlete & Nutrition Hub</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            zinc: {
+              850: '#121215',
+              900: '#09090b',
+              950: '#030304'
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Custom Scrollbar & Touch Polish */
+    body {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    .glass-card {
+      background: rgba(18, 18, 21, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .glass-pill {
+      background: rgba(24, 24, 27, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+
+  <!-- ==================== LOCAL STORAGE LOGIC & EXPORT/IMPORT ==================== -->
+  <script>
+    const STORAGE_KEY = 'natural_gainz_pro_data';
+
+    const DEFAULT_STATE = {
+      profile: {
+        height: 187,
+        currentWeight: 78.0,
+        targetWeightMin: 85,
+        targetWeightMax: 90
+      },
+      workout_checks: {},
+      workout_weights: {},
+      meal_checks: {},
+      weight_logs: [
+        { id: 1, date: '2026-08-01', weight: 78.0 },
+        { id: 2, date: '2026-08-08', weight: 78.4 }
+      ]
+    };
+
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_STATE;
+    if (!appState.profile) appState.profile = DEFAULT_STATE.profile;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    // Export Data to JSON File
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `natural_gainz_backup_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    // Import Data from JSON File
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const importedData = JSON.parse(e.target.result);
+          if (importedData && typeof importedData === 'object') {
+            appState = importedData;
+            if (!appState.profile) appState.profile = DEFAULT_STATE.profile;
+            saveState();
+            renderAll();
+            alert('Verileriniz başarıyla içe aktarıldı ve güncellendi!');
+          }
+        } catch (err) {
+          alert('Geçersiz dosya formatı! Lütfen geçerli bir yedek JSON dosyası seçin.');
+        }
+      };
+      reader.readAsText(file);
+    }
+  </script>
+
+  <!-- ==================== TOP NAVIGATION & APP HEADER ==================== -->
+  <div class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-zinc-950 font-extrabold shadow-lg shadow-emerald-500/20">
+          <i class="fa-solid fa-bolt text-base"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 font-mono">
+            NATURAL<span class="text-emerald-400">GAINZ</span>
+            <span class="text-[10px] font-sans uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LOCAL</span>
+          </h1>
+          <p class="text-[11px] text-zinc-400 font-medium">Full Body & Macro Ecosystem</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions (Backup & Reset) -->
+      <div class="flex items-center space-x-2">
+        <button onclick="exportDataJSON()" title="Verileri İndir / Yedekle" class="glass-pill px-2.5 py-1.5 rounded-lg text-xs font-medium text-emerald-400 hover:text-white transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-xs"></i>
+          <span class="hidden sm:inline font-mono text-[11px]">Yedekle</span>
+        </button>
+
+        <label title="Yedekten Geri Yükle" class="glass-pill px-2.5 py-1.5 rounded-lg text-xs font-medium text-cyan-400 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-upload text-xs"></i>
+          <span class="hidden sm:inline font-mono text-[11px]">Yükle</span>
+          <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+        </label>
+
+        <button onclick="confirmResetWeek()" title="Haftalık İşaretleri Sıfırla" class="p-2 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all text-xs">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="max-w-4xl mx-auto w-full px-4 pt-5 pb-24 space-y-6">
+
+    <!-- ATHLETE PROFILE DASHBOARD CARD -->
+    <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Compact Profile Matrix -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-emerald-400 tracking-wider uppercase font-mono">Sporcu Profili</span>
+            <span class="text-[10px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded font-mono" id="profileHeightText">187 CM</span>
+            <button onclick="openProfileModal()" class="text-xs text-zinc-400 hover:text-emerald-400 transition-colors ml-1" title="Profili Düzenle">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+          </div>
+          <h2 class="text-xl font-extrabold text-white tracking-tight mt-0.5">Üst Vücut & Doğal Hipertrofi</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/5 text-center">
+            <span class="text-[10px] text-zinc-400 uppercase font-semibold block">Mevcut</span>
+            <span class="text-sm font-bold text-cyan-400 font-mono" id="currentWeightHeader">78.0 kg</span>
+          </div>
+          <div class="text-zinc-600 font-light text-sm">→</div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
+            <span class="text-[10px] text-emerald-400/80 uppercase font-semibold block">Hedef (6-12 Ay)</span>
+            <span class="text-sm font-bold text-emerald-400 font-mono" id="targetWeightHeader">85 - 90 kg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Constraints & Protocol Tags -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 text-xs">
+        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-white/[0.04]">
+          <span class="text-zinc-400 block text-[10px] font-mono uppercase">Beslenme Protokolü</span>
+          <span class="font-bold text-zinc-200 mt-0.5 block truncate">%100 Doğal Gıda</span>
+        </div>
+        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-white/[0.04]">
+          <span class="text-zinc-400 block text-[10px] font-mono uppercase">Sağlık Odağı</span>
+          <span class="font-bold text-amber-400 mt-0.5 block truncate">Düşük PLT / Takviyesiz</span>
+        </div>
+        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-white/[0.04]">
+          <span class="text-zinc-400 block text-[10px] font-mono uppercase">Ekipman</span>
+          <span class="font-bold text-zinc-200 mt-0.5 block truncate">Dambıl & Bodyweight</span>
+        </div>
+        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-white/[0.04]">
+          <span class="text-zinc-400 block text-[10px] font-mono uppercase">Düzen</span>
+          <span class="font-bold text-emerald-400 mt-0.5 block truncate">Pzt - Çarş - Cuma</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN SEGMENT NAVIGATION TABS -->
+    <div class="flex overflow-x-auto no-scrollbar gap-2 p-1.5 glass-card rounded-2xl sticky top-[61px] z-20 shadow-xl">
+      <button onclick="switchTab('pzt')" id="tab-btn-pzt" class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Pzt (A)
+      </button>
+      <button onclick="switchTab('cars')" id="tab-btn-cars" class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Çarş (B)
+      </button>
+      <button onclick="switchTab('cuma')" id="tab-btn-cuma" class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Cuma (C)
+      </button>
+      <button onclick="switchTab('nutrition')" id="tab-btn-nutrition" class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-apple-whole text-xs"></i> Beslenme
+      </button>
+      <button onclick="switchTab('weight')" id="tab-btn-weight" class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-chart-line text-xs"></i> Kilo Kaydı
+      </button>
+    </div>
+
+    <!-- ==================== TAB CONTENTS ==================== -->
+
+    <!-- TAB: Pzt (A) -->
+    <div id="tab-content-pzt" class="tab-content hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Pazartesi // Program A</h3>
+          <p class="text-xs text-zinc-400">Göğüs Kütlesi & Omuz Genişletme Odaklı</p>
+        </div>
+        <span class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+          6 Egzersiz
+        </span>
+      </div>
+      <div id="workout-list-pzt" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- TAB: Çarş (B) -->
+    <div id="tab-content-cars" class="tab-content hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Çarşamba // Program B</h3>
+          <p class="text-xs text-zinc-400">Geniş Sırt (Lat) & Yan Omuz Kalınlığı</p>
+        </div>
+        <span class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+          6 Egzersiz
+        </span>
+      </div>
+      <div id="workout-list-cars" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- TAB: Cuma (C) -->
+    <div id="tab-content-cuma" class="tab-content hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Cuma // Program C</h3>
+          <p class="text-xs text-zinc-400">Üst Göğüs Hacmi & 3D Omuz Detay</p>
+        </div>
+        <span class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+          6 Egzersiz
+        </span>
+      </div>
+      <div id="workout-list-cuma" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- TAB: Beslenme -->
+    <div id="tab-content-nutrition" class="tab-content hidden space-y-4">
+      <!-- Nutrition Dashboard Card -->
+      <div class="glass-card rounded-2xl p-5 border border-white/[0.08]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400 block mb-0.5">Günlük Makro Yakıt</span>
+            <h3 class="text-lg font-bold text-white">Doğal Beslenme Matrisi</h3>
+          </div>
+          <div class="flex gap-2">
+            <div class="bg-zinc-900 px-3 py-1.5 rounded-xl border border-white/5 font-mono text-xs font-bold text-emerald-400">
+              3000 KCAL
+            </div>
+            <div class="bg-zinc-900 px-3 py-1.5 rounded-xl border border-white/5 font-mono text-xs font-bold text-cyan-400">
+              160G PROTEİN
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Tracker Bar -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-zinc-400">Tamamlanan Öğünler</span>
+            <span id="mealProgressText" class="text-emerald-400 font-bold">0 / 5 Öğün</span>
+          </div>
+          <div class="w-full bg-zinc-900 h-2.5 rounded-full overflow-hidden border border-white/5">
+            <div id="mealProgressBar" class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full transition-all duration-300 w-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meal Cards Container -->
+      <div id="nutrition-meals-list" class="space-y-3"></div>
+    </div>
+
+    <!-- TAB: Kilo Kaydı -->
+    <div id="tab-content-weight" class="tab-content hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 border border-white/[0.08]">
+        <h3 class="text-base font-bold text-white font-mono mb-4">Haftalık Tartı & İlerleme Günlüğü</h3>
+        
+        <!-- Weight Input Form -->
+        <form onsubmit="handleAddWeight(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-zinc-900/90 rounded-xl border border-white/5 mb-5">
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Tarih</label>
+            <input type="date" id="weightDateInput" required class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Tartı Ağırlığı (kg)</label>
+            <input type="number" step="0.1" min="40" max="200" id="weightValInput" placeholder="Örn: 78.5" required class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
+              <i class="fa-solid fa-plus text-xs"></i> Kaydet
+            </button>
+          </div>
+        </form>
+
+        <!-- Log List -->
+        <div id="weightLogsList" class="space-y-2"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== PROFILE EDIT MODAL ==================== -->
+  <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-base font-bold text-white font-mono">Sporcu Profilini Düzenle</h4>
+        <button onclick="closeProfileModal()" class="text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleProfileSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-[10px] font-mono text-zinc-400 uppercase mb-1">Boy (cm)</label>
+          <input type="number" id="inputProfileHeight" required min="100" max="230" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-mono text-zinc-400 uppercase mb-1">Mevcut Ağırlık (kg)</label>
+          <input type="number" step="0.1" id="inputProfileCurrentWeight" required min="40" max="200" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-mono text-zinc-400 uppercase mb-1">Hedef Min (kg)</label>
+            <input type="number" step="0.1" id="inputProfileTargetMin" required min="40" max="200" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono text-zinc-400 uppercase mb-1">Hedef Max (kg)</label>
+            <input type="number" step="0.1" id="inputProfileTargetMax" required min="40" max="200" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs rounded-lg transition-colors mt-2">
+          Girişleri Güncelle
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== EXERCISE DETAIL MODAL ==================== -->
+  <div id="exerciseModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-fade-in">
+      
+      <!-- Modal Header -->
+      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-zinc-950">
+        <div>
+          <h4 id="modalTitle" class="text-base font-bold text-white font-mono">Egzersiz Adı</h4>
+          <span id="modalTargetBadge" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Target</span>
+        </div>
+        <button onclick="closeExerciseModal()" class="w-8 h-8 rounded-lg bg-zinc-850 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center text-sm transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Visual SVG Box -->
+        <div class="bg-zinc-950 border border-white/5 rounded-xl p-4 flex items-center justify-center min-h-[160px]" id="modalSvgContainer"></div>
+
+        <!-- Target Muscles -->
+        <div>
+          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 mb-1">Hedef Kas Lifleri</h5>
+          <p id="modalMuscles" class="text-xs text-zinc-300 bg-zinc-950/80 p-3 rounded-lg border border-white/5 font-sans leading-relaxed"></p>
+        </div>
+
+        <!-- Biomechanical Form Tips -->
+        <div>
+          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">Biyomekanik & Doğru Form</h5>
+          <ul id="modalFormTips" class="text-xs text-zinc-300 space-y-1.5 list-disc list-inside bg-zinc-950/80 p-3 rounded-lg border border-white/5 leading-relaxed"></ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== DATA & APP CONTROLLER ==================== -->
+  <script>
+    // 1. WORKOUT DATABASE (Full Body A/B/C)
+    const WORKOUT_DATA = {
+      pzt: [
+        {
+          id: 'pzt-1',
+          name: 'Dumbbell Bench / Floor Press',
+          sets: '4 set x 8-12 tekrar',
+          target: 'Göğüs (Pectoralis Major)',
+          muscles: 'Büyük Göğüs Kası, Ön Omuz (Anterior Deltoid), Triceps Brachii',
+          svgType: 'press',
+          tips: [
+            'Dirseklerinizi gövdenize tam 90 derece dik açmak yerine 45-60 derece açıda tutun.',
+            'Aşağı inerken kürek kemiklerini (scapula) arkada sabitleyip göğsü öne çıkarın.',
+            'Salınım yapmadan 2 saniye iniş, 1 saniye patlayıcı itiş uygulayın.'
+          ]
+        },
+        {
+          id: 'pzt-2',
+          name: 'Incline Dumbbell Press (Yastıklı)',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Üst Göğüs (Clavicular)',
+          muscles: 'Üst Göğüs Lifi, Ön Omuz',
+          svgType: 'incline',
+          tips: [
+            'Sırt arkasına 30 derece eğim verecek şekilde yastık yerleştirin.',
+            'Dambılları üst göğüs hizasına doğru indirin.'
+          ]
+        },
+        {
+          id: 'pzt-3',
+          name: 'Seated Dumbbell Shoulder Press',
+          sets: '4 set x 8-10 tekrar',
+          target: 'Ön & Yan Omuz',
+          muscles: 'Anterior Deltoid, Lateral Deltoid, Triceps',
+          svgType: 'shoulder_press',
+          tips: [
+            'Sırtınızı dik tutun, dambılları kulak memesinin altına kadar indirin.',
+            'Tepe noktada dirsekleri tam kilitlemeden negatif gerilimi koruyun.'
+          ]
+        },
+        {
+          id: 'pzt-4',
+          name: 'Dumbbell Lateral Raise',
+          sets: '4 set x 12-15 tekrar',
+          target: 'Yan Omuz Genişliği',
+          muscles: 'Lateral Deltoid (Yan Omuz)',
+          svgType: 'lateral_raise',
+          tips: [
+            'Ağırlığı yukarı değil, yanlara doğru uzatıyormuş gibi kaldırın.',
+            'Serçe parrağınızı hafifçe yukarı çevirerek yan omuza izole yük bindirin.'
+          ]
+        },
+        {
+          id: 'pzt-5',
+          name: 'Goblet Squat (Dambıl)',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Alt Vücut & Core',
+          muscles: 'Quadriceps, Glutes, Core',
+          svgType: 'squat',
+          tips: [
+            'Dambılı göğsününüzün hemen önünde tutarak gövdenizi dik tutun.',
+            'Dizleri dışa doğru iterek kalçayı paralel seviyeye indirin.'
+          ]
+        },
+        {
+          id: 'pzt-6',
+          name: 'Overhead Dumbbell Triceps Extension',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Arka Kol (Uzun Baş)',
+          muscles: 'Triceps Brachii (Long Head)',
+          svgType: 'triceps',
+          tips: [
+            'Dirsekleri olabildiğince başa yakın ve sabit tutun.'
+          ]
+        }
+      ],
+      cars: [
+        {
+          id: 'cars-1',
+          name: 'One-Arm Dumbbell Row',
+          sets: '4 set x 8-12 tekrar',
+          target: 'Kanat & Sırt Hacmi',
+          muscles: 'Latissimus Dorsi, Rhomboids, Arka Omuz',
+          svgType: 'row',
+          tips: [
+            'Dambılı sadece yukarı değil, kalça kemiğinize doğru bir kavisle çekin.',
+            'Sırtınızı yere paralel tutarak omurga nötr konumunu bozmayın.'
+          ]
+        },
+        {
+          id: 'cars-2',
+          name: 'Dumbbell Romanian Deadlift',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Arka Bacak & Bel',
+          muscles: 'Hamstrings, Gluteus Maximus, Erector Spinae',
+          svgType: 'rdl',
+          tips: [
+            'Kalçanızı arkadaki duvara değdirmek ister gibi geriye itin.',
+            'Dambılları bacak boyunca sürtünme hizasında indirin.'
+          ]
+        },
+        {
+          id: 'cars-3',
+          name: 'Dumbbell Shrugs',
+          sets: '3 set x 12-15 tekrar',
+          target: 'Üst Sırt & Trapez',
+          muscles: 'Upper Trapezius',
+          svgType: 'shrug',
+          tips: [
+            'Omuzları dairesel çevirmeden dik olarak kulaklara doğru çekin.'
+          ]
+        },
+        {
+          id: 'cars-4',
+          name: 'Lean-Away Lateral Raise',
+          sets: '4 set x 12-15 tekrar',
+          target: 'Yan Omuz 3D Hacim',
+          muscles: 'Lateral Deltoid',
+          svgType: 'lateral_raise',
+          tips: [
+            'Yerçekimi açısını değiştirerek tepe noktadaki izole gerilimi artırın.'
+          ]
+        },
+        {
+          id: 'cars-5',
+          name: 'Dumbbell Standing Biceps Curl',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Ön Kol (Biceps)',
+          muscles: 'Biceps Brachii, Brachialis',
+          svgType: 'biceps',
+          tips: [
+            'Dirseği gövdeden ayırmadan kaldırış esnasında avuç içini yukarı çevirin.'
+          ]
+        },
+        {
+          id: 'cars-6',
+          name: 'Plank Hold',
+          sets: '3 set x 45-60 saniye',
+          target: 'Karın & Core Kararlılık',
+          muscles: 'Rectus Abdominis, Transverse Abdominis',
+          svgType: 'plank',
+          tips: [
+            'Kalçayı ve karın kaslarını sıkarak vücudu tam çizgi halinde tutun.'
+          ]
+        }
+      ],
+      cuma: [
+        {
+          id: 'cuma-1',
+          name: 'Dumbbell Heavy Floor Press',
+          sets: '4 set x 6-10 tekrar',
+          target: 'Göğüs Güç & Kalınlık',
+          muscles: 'Pectoralis Major, Triceps',
+          svgType: 'press',
+          tips: [
+            'Dirsekler yere temas ettiğinde 1 saniye duraklayıp patlayıcı şekilde yukarı itin.'
+          ]
+        },
+        {
+          id: 'cuma-2',
+          name: 'Dumbbell Flyes (Zemin/Sehpa)',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Göğüs Esnetme & Genişlik',
+          muscles: 'Outer Pectoralis Major',
+          svgType: 'flye',
+          tips: [
+            'Dirseklerdeki hafif bükülme açısını hareket boyunca sabit tutun.'
+          ]
+        },
+        {
+          id: 'cuma-3',
+          name: 'Dumbbell Arnold Press',
+          sets: '4 set x 8-10 tekrar',
+          target: '3D Omuz Tüm Başlar',
+          muscles: 'Anterior, Lateral, Posterior Deltoids',
+          svgType: 'arnold',
+          tips: [
+            'Avuç içi göğse bakarak başlayıp yukarı çıkarken 180 derece rotasyon yapın.'
+          ]
+        },
+        {
+          id: 'cuma-4',
+          name: 'Bent-Over Rear Delt Fly',
+          sets: '4 set x 12-15 tekrar',
+          target: 'Arka Omuz & Üst Sırt',
+          muscles: 'Posterior Deltoid',
+          svgType: 'rear_delt',
+          tips: [
+            'Gövde öne eğik pozisyonda kollarınızı yana genişçe açarak arka omuza odaklanın.'
+          ]
+        },
+        {
+          id: 'cuma-5',
+          name: 'Dumbbell Hammer Curl',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Ön Kol & Biceps Kalınlığı',
+          muscles: 'Brachialis, Brachioradialis',
+          svgType: 'hammer',
+          tips: [
+            'Avuç içleri birbirine bakacak şekilde (nötr) kaldırın.'
+          ]
+        },
+        {
+          id: 'cuma-6',
+          name: 'Lying Dumbbell Pullover',
+          sets: '3 set x 10-12 tekrar',
+          target: 'Göğüs Kafesi Genişletme & Lat',
+          muscles: 'Pectoralis Minor, Latissimus Dorsi, Serratus',
+          svgType: 'pullover',
+          tips: [
+            'Sırt üstü yatarken dambılı baş arkasına yavaşça indirip göğüs kasıyla geri çekin.'
+          ]
+        }
+      ]
+    };
+
+    // 2. NUTRITION DATABASE (5 Natural Meals)
+    const NUTRITION_MEALS = [
+      {
+        id: 'meal-1',
+        title: '1. Kahvaltı // Yüksek Anabolik Başlangıç',
+        calories: '~750 kcal',
+        protein: '~45g Protein',
+        details: '4 Adet Tam Haşlanmış/Omlet Yumurta + 80-100g Yulaf Kasesi (Süt, 1 Adet Muz, 1 YK Süzme Bal) + 2 Dilim Tam Buğday Ekmeği + Tam Yağlı Beyaz Peynir.',
+        icon: 'fa-egg'
+      },
+      {
+        id: 'meal-2',
+        title: '2. Öğle Yemeği // Ofis Tabldot Yakıtı',
+        calories: '~700 kcal',
+        protein: '~35g Protein',
+        details: 'Ofis menüsünden Ana Protein Yemeği (Tavuk/Et/Köfte/Sulu Et) + Bol Karbonhidrat (Pilav/Bulgur/Makarna) + Yoğurt & Çorba.',
+        icon: 'fa-utensils'
+      },
+      {
+        id: 'meal-3',
+        title: '3. İş Çıkışı Ara Öğün // Antrenman Öncesi',
+        calories: '~450 kcal',
+        protein: '~15g Protein',
+        details: '1 Büyük Muz + 2 Yemek Kaşığı %100 Doğal Fıstık Ezmesi (Ekmek arası) + 1 Avuç Çiğ Badem veya Ceviz.',
+        icon: 'fa-apple-whole'
+      },
+      {
+        id: 'meal-4',
+        title: '4. Akşam Yemeği // Kas Yapıcı Ana Öğün',
+        calories: '~750 kcal',
+        protein: '~45g Protein',
+        details: '200-250g Tavuk Göğsü / Ton Balığı / Izgara Köfte + 300g Pişmiş Pirinç veya Patates + 1 Kase Ev Yapımı Yoğurt + Bol Zeytinyağlı Salata.',
+        icon: 'fa-drumstick-bite'
+      },
+      {
+        id: 'meal-5',
+        title: '5. Gece Kapanış // Gece Boyu Kazein',
+        calories: '~350 kcal',
+        protein: '~25g Protein',
+        details: '150g Süzme Yoğurt veya Lor Peyniri + 1 YK Süzme Bal + 3-4 Tam Ceviz İçi.',
+        icon: 'fa-moon'
+      }
+    ];
+
+    // SVG GENERATOR
+    function getExerciseSvg(type) {
+      const svgHeader = `<svg viewBox="0 0 200 130" class="w-full h-32 text-emerald-400 fill-current stroke-current">`;
+      const svgFooter = `</svg>`;
+      
+      switch (type) {
+        case 'press':
+        case 'incline':
+        case 'flye':
+          return `${svgHeader}
+            <rect x="30" y="80" width="140" height="8" rx="2" fill="#27272a"/>
+            <rect x="55" y="88" width="10" height="30" fill="#18181b"/>
+            <rect x="135" y="88" width="10" height="30" fill="#18181b"/>
+            <circle cx="55" cy="70" r="9" fill="#22d3ee"/>
+            <rect x="64" y="65" width="55" height="12" rx="4" fill="#10b981"/>
+            <path d="M 80 65 L 80 38 M 105 65 L 105 38" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round"/>
+            <rect x="72" y="32" width="16" height="8" rx="2" fill="#e4e4e7"/>
+            <rect x="97" y="32" width="16" height="8" rx="2" fill="#e4e4e7"/>
+          ${svgFooter}`;
+
+        case 'shoulder_press':
+        case 'arnold':
+          return `${svgHeader}
+            <rect x="82" y="65" width="36" height="50" fill="#27272a"/>
+            <circle cx="100" cy="38" r="9" fill="#22d3ee"/>
+            <rect x="91" y="48" width="18" height="28" rx="4" fill="#10b981"/>
+            <path d="M 91 52 L 72 35 L 72 20 M 109 52 L 128 35 L 128 20" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="64" y="14" width="16" height="8" rx="2" fill="#e4e4e7"/>
+            <rect x="120" y="14" width="16" height="8" rx="2" fill="#e4e4e7"/>
+          ${svgFooter}`;
+
+        case 'lateral_raise':
+          return `${svgHeader}
+            <circle cx="100" cy="32" r="9" fill="#22d3ee"/>
+            <rect x="91" y="43" width="18" height="42" rx="4" fill="#10b981"/>
+            <path d="M 94 85 L 90 120 M 106 85 L 110 120" stroke="#27272a" stroke-width="5"/>
+            <path d="M 91 48 L 45 48 M 109 48 L 155 48" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round"/>
+            <rect x="36" y="44" width="10" height="8" rx="2" fill="#e4e4e7"/>
+            <rect x="154" y="44" width="10" height="8" rx="2" fill="#e4e4e7"/>
+          ${svgFooter}`;
+
+        case 'row':
+          return `${svgHeader}
+            <rect x="40" y="85" width="75" height="8" fill="#27272a"/>
+            <circle cx="125" cy="45" r="9" fill="#22d3ee"/>
+            <path d="M 60 80 L 120 50" stroke="#10b981" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 100 55 L 100 80" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round"/>
+            <rect x="92" y="80" width="16" height="8" rx="2" fill="#e4e4e7"/>
+          ${svgFooter}`;
+
+        default:
+          return `${svgHeader}
+            <circle cx="100" cy="40" r="10" fill="#22d3ee"/>
+            <rect x="90" y="52" width="20" height="42" rx="4" fill="#10b981"/>
+            <path d="M 93 94 L 88 122 M 107 94 L 112 122" stroke="#f4f4f5" stroke-width="4"/>
+          ${svgFooter}`;
+      }
+    }
+
+    // ==================== RENDERING ENGINE ====================
+
+    let activeTab = 'pzt';
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-500', 'text-zinc-950', 'shadow-lg', 'shadow-emerald-500/20');
+        btn.classList.add('bg-transparent', 'text-zinc-400', 'hover:text-zinc-200');
+      });
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+
+      const selectedBtn = document.getElementById(`tab-btn-${tabId}`);
+      const selectedContent = document.getElementById(`tab-content-${tabId}`);
+
+      if (selectedBtn && selectedContent) {
+        selectedBtn.classList.remove('bg-transparent', 'text-zinc-400', 'hover:text-zinc-200');
+        selectedBtn.classList.add('bg-emerald-500', 'text-zinc-950', 'shadow-lg', 'shadow-emerald-500/20');
+        selectedContent.classList.remove('hidden');
+      }
+    }
+
+    function renderProfile() {
+      const p = appState.profile || DEFAULT_STATE.profile;
+      document.getElementById('profileHeightText').innerText = `${p.height} CM`;
+      document.getElementById('currentWeightHeader').innerText = `${p.currentWeight} kg`;
+      document.getElementById('targetWeightHeader').innerText = `${p.targetWeightMin} - ${p.targetWeightMax} kg`;
+    }
+
+    function renderWorkouts(dayKey) {
+      const container = document.getElementById(`workout-list-${dayKey}`);
+      if (!container) return;
+
+      const exercises = WORKOUT_DATA[dayKey];
+      container.innerHTML = exercises.map(ex => {
+        const isChecked = appState.workout_checks[ex.id] || false;
+        const savedWeight = appState.workout_weights[ex.id] || '';
+
+        return `
+          <div class="glass-card rounded-2xl p-4 transition-all duration-200 ${isChecked ? 'border-emerald-500/50 bg-emerald-500/[0.03]' : ''} flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <button onclick="openExerciseModal('${dayKey}', '${ex.id}')" class="text-left font-bold text-white text-sm hover:text-emerald-400 transition-colors flex items-center gap-1.5 group">
+                  <span>${ex.name}</span>
+                  <i class="fa-solid fa-circle-info text-xs text-zinc-500 group-hover:text-emerald-400"></i>
+                </button>
+                <input 
+                  type="checkbox" 
+                  ${isChecked ? 'checked' : ''} 
+                  onchange="toggleWorkoutCheck('${ex.id}', this.checked)"
+                  class="w-5 h-5 rounded border-zinc-700 bg-zinc-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-zinc-950 cursor-pointer accent-emerald-500"
+                />
+              </div>
+              <p class="text-xs text-zinc-400 font-mono mb-2">${ex.sets}</p>
+              <span class="inline-block text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-white/5">
+                ${ex.target}
+              </span>
+            </div>
+
+            <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2">
+              <span class="text-xs text-zinc-400 font-mono">Ağırlık:</span>
+              <div class="flex items-center gap-1.5">
+                <input 
+                  type="number" 
+                  step="0.5" 
+                  placeholder="0" 
+                  value="${savedWeight}" 
+                  onchange="updateWorkoutWeight('${ex.id}', this.value)"
+                  class="w-20 bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-right font-bold text-cyan-400 font-mono focus:outline-none focus:border-emerald-500"
+                />
+                <span class="text-xs font-mono text-zinc-500">kg</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNutrition() {
+      const container = document.getElementById('nutrition-meals-list');
+      if (!container) return;
+
+      let completedCount = 0;
+
+      container.innerHTML = NUTRITION_MEALS.map(meal => {
+        const isChecked = appState.meal_checks[meal.id] || false;
+        if (isChecked) completedCount++;
+
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 transition-all duration-200 ${isChecked ? 'border-emerald-500/50 bg-emerald-500/[0.03]' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-emerald-400 shrink-0">
+                  <i class="fa-solid ${meal.icon} text-base"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-sm sm:text-base">${meal.title}</h4>
+                  <div class="flex gap-2 mt-1 mb-2">
+                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${meal.calories}</span>
+                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${meal.protein}</span>
+                  </div>
+                  <p class="text-xs text-zinc-300 leading-relaxed bg-zinc-950/60 p-3 rounded-xl border border-white/5">
+                    ${meal.details}
+                  </p>
+                </div>
+              </div>
+              <input 
+                type="checkbox" 
+                ${isChecked ? 'checked' : ''} 
+                onchange="toggleMealCheck('${meal.id}', this.checked)"
+                class="w-6 h-6 rounded border-zinc-700 bg-zinc-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-zinc-950 cursor-pointer accent-emerald-500 mt-1 shrink-0"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const progressPercent = (completedCount / NUTRITION_MEALS.length) * 100;
+      document.getElementById('mealProgressText').innerText = `${completedCount} / ${NUTRITION_MEALS.length} Öğün`;
+      document.getElementById('mealProgressBar').style.width = `${progressPercent}%`;
+    }
+
+    function renderWeightLogs() {
+      const container = document.getElementById('weightLogsList');
+      if (!container) return;
+
+      const logs = appState.weight_logs || [];
+      
+      if (logs.length > 0) {
+        const latest = logs[logs.length - 1];
+        if (appState.profile) appState.profile.currentWeight = latest.weight;
+      }
+
+      renderProfile();
+
+      if (logs.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-500 font-mono text-center py-4">Kayıtlı tartı geçmişi yok.</p>`;
+        return;
+      }
+
+      const reversedLogs = [...logs].reverse();
+
+      container.innerHTML = reversedLogs.map((log) => `
+        <div class="bg-zinc-950/80 border border-white/5 rounded-xl p-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-calendar-day text-xs"></i>
+            </div>
+            <div>
+              <span class="text-xs text-zinc-400 block font-mono">${log.date}</span>
+              <span class="text-sm font-bold text-white font-mono">${log.weight} kg</span>
+            </div>
+          </div>
+          <button onclick="handleDeleteWeight(${log.id})" class="text-zinc-500 hover:text-rose-400 text-xs px-2 py-1 transition-colors">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderWorkouts('pzt');
+      renderWorkouts('cars');
+      renderWorkouts('cuma');
+      renderNutrition();
+      renderWeightLogs();
+    }
+
+    // ==================== EVENT HANDLERS ====================
+
+    function toggleWorkoutCheck(id, checked) {
+      appState.workout_checks[id] = checked;
+      saveState();
+      renderAll();
+    }
+
+    function updateWorkoutWeight(id, val) {
+      appState.workout_weights[id] = val;
+      saveState();
+    }
+
+    function toggleMealCheck(id, checked) {
+      appState.meal_checks[id] = checked;
+      saveState();
+      renderNutrition();
+    }
+
+    function handleAddWeight(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById('weightDateInput').value;
+      const weightVal = parseFloat(document.getElementById('weightValInput').value);
+
+      if (!dateVal || isNaN(weightVal)) return;
+
+      appState.weight_logs.push({
+        id: Date.now(),
+        date: dateVal,
+        weight: weightVal
+      });
+
+      appState.weight_logs.sort((a, b) => new Date(a.date) - new Date(b.date));
+      if (appState.profile) appState.profile.currentWeight = weightVal;
+      saveState();
+      renderAll();
+
+      document.getElementById('weightValInput').value = '';
+    }
+
+    function handleDeleteWeight(id) {
+      appState.weight_logs = appState.weight_logs.filter(item => item.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function confirmResetWeek() {
+      if (confirm('Tüm haftalık antrenman ve beslenme tamamlandı işaretleri sıfırlansın mı?')) {
+        appState.workout_checks = {};
+        appState.meal_checks = {};
+        saveState();
+        renderAll();
+      }
+    }
+
+    // ==================== PROFILE MODAL CONTROLLER ====================
+    function openProfileModal() {
+      const p = appState.profile || DEFAULT_STATE.profile;
+      document.getElementById('inputProfileHeight').value = p.height;
+      document.getElementById('inputProfileCurrentWeight').value = p.currentWeight;
+      document.getElementById('inputProfileTargetMin').value = p.targetWeightMin;
+      document.getElementById('inputProfileTargetMax').value = p.targetWeightMax;
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function handleProfileSubmit(e) {
+      e.preventDefault();
+      const h = parseInt(document.getElementById('inputProfileHeight').value);
+      const cw = parseFloat(document.getElementById('inputProfileCurrentWeight').value);
+      const tMin = parseFloat(document.getElementById('inputProfileTargetMin').value);
+      const tMax = parseFloat(document.getElementById('inputProfileTargetMax').value);
+
+      appState.profile = {
+        height: h,
+        currentWeight: cw,
+        targetWeightMin: tMin,
+        targetWeightMax: tMax
+      };
+
+      saveState();
+      renderAll();
+      closeProfileModal();
+    }
+
+    // ==================== EXERCISE MODALS CONTROL ====================
+
+    function openExerciseModal(dayKey, id) {
+      const exercise = WORKOUT_DATA[dayKey].find(item => item.id === id);
+      if (!exercise) return;
+
+      document.getElementById('modalTitle').innerText = exercise.name;
+      document.getElementById('modalTargetBadge').innerText = exercise.target;
+      document.getElementById('modalMuscles').innerText = exercise.muscles;
+      document.getElementById('modalSvgContainer').innerHTML = getExerciseSvg(exercise.svgType);
+
+      const tipsList = document.getElementById('modalFormTips');
+      tipsList.innerHTML = exercise.tips.map(tip => `<li>${tip}</li>`).join('');
+
+      document.getElementById('exerciseModal').classList.remove('hidden');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exerciseModal').classList.add('hidden');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('weightDateInput');
+      if (dateInput) dateInput.value = today;
+
+      switchTab('pzt');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
