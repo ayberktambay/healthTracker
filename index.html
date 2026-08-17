@@ -6,6 +6,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NATURAL GAINZ // Pro Athlete & Nutrition Hub</title>
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            zinc: {
+              850: '#121215',
+              900: '#09090b',
+              950: '#030304'
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
@@ -126,7 +165,7 @@
 
   <!-- ==================== TOP NAVIGATION & APP HEADER ==================== -->
   <div class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-xl border-b border-white/[0.08]">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
 
       <!-- Brand Logo -->
       <div class="flex items-center space-x-3">
@@ -140,7 +179,7 @@
             <span
               class="text-[10px] font-sans uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LOCAL</span>
           </h1>
-          <p class="text-[11px] text-zinc-400 font-medium hidden xs:block">Full Body & Macro Ecosystem</p>
+          <p class="text-[11px] text-zinc-400 font-medium">Full Body & Macro Ecosystem</p>
         </div>
       </div>
 
@@ -159,7 +198,7 @@
           <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
         </label>
 
-        <button onclick="confirmResetWeek()" title="Antrenman Döngüsünü Sıfırla"
+        <button onclick="confirmResetWeek()" title="Haftalık İşaretleri Sıfırla"
           class="p-2 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all text-xs">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
@@ -221,24 +260,24 @@
         </div>
         <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-white/[0.04]">
           <span class="text-zinc-400 block text-[10px] font-mono uppercase">Düzen</span>
-          <span class="font-bold text-emerald-400 mt-0.5 block truncate">Haftada 3 Gün (Esnek)</span>
+          <span class="font-bold text-emerald-400 mt-0.5 block truncate">Pzt - Çarş - Cuma</span>
         </div>
       </div>
     </div>
 
-    <!-- MAIN SEGMENT NAVIGATION TABS (Gün İsmi İçermeyen Esnek Yapı) -->
+    <!-- MAIN SEGMENT NAVIGATION TABS -->
     <div class="flex overflow-x-auto no-scrollbar gap-2 p-1.5 glass-card rounded-2xl sticky top-[61px] z-20 shadow-xl">
-      <button onclick="switchTab('day1')" id="tab-btn-day1"
-        class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-dumbbell text-xs"></i> 1. Gün (A)
+      <button onclick="switchTab('pzt')" id="tab-btn-pzt"
+        class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Pzt (A)
       </button>
-      <button onclick="switchTab('day2')" id="tab-btn-day2"
-        class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-dumbbell text-xs"></i> 2. Gün (B)
+      <button onclick="switchTab('cars')" id="tab-btn-cars"
+        class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Çarş (B)
       </button>
-      <button onclick="switchTab('day3')" id="tab-btn-day3"
-        class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-dumbbell text-xs"></i> 3. Gün (C)
+      <button onclick="switchTab('cuma')" id="tab-btn-cuma"
+        class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-dumbbell text-xs"></i> Cuma (C)
       </button>
       <button onclick="switchTab('nutrition')" id="tab-btn-nutrition"
         class="tab-btn flex-1 min-w-[95px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
@@ -252,49 +291,49 @@
 
     <!-- ==================== TAB CONTENTS ==================== -->
 
-    <!-- TAB: 1. Gün (A) -->
-    <div id="tab-content-day1" class="tab-content hidden space-y-3">
+    <!-- TAB: Pzt (A) -->
+    <div id="tab-content-pzt" class="tab-content hidden space-y-3">
       <div class="flex items-center justify-between px-1">
         <div>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">1. GÜN // PROGRAM A</h3>
-          <p class="text-xs text-zinc-400">Göğüs & Omuz Odaklı Antrenman</p>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Pazartesi // Program A</h3>
+          <p class="text-xs text-zinc-400">Göğüs Kütlesi & Omuz Genişletme Odaklı</p>
         </div>
         <span
           class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
           6 Egzersiz
         </span>
       </div>
-      <div id="workout-list-day1" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="workout-list-pzt" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
 
-    <!-- TAB: 2. Gün (B) -->
-    <div id="tab-content-day2" class="tab-content hidden space-y-3">
+    <!-- TAB: Çarş (B) -->
+    <div id="tab-content-cars" class="tab-content hidden space-y-3">
       <div class="flex items-center justify-between px-1">
         <div>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">2. GÜN // PROGRAM B</h3>
-          <p class="text-xs text-zinc-400">Sırt & Yan Omuz Odaklı Antrenman</p>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Çarşamba // Program B</h3>
+          <p class="text-xs text-zinc-400">Geniş Sırt (Lat) & Yan Omuz Kalınlığı</p>
         </div>
         <span
           class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
           6 Egzersiz
         </span>
       </div>
-      <div id="workout-list-day2" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="workout-list-cars" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
 
-    <!-- TAB: 3. Gün (C) -->
-    <div id="tab-content-day3" class="tab-content hidden space-y-3">
+    <!-- TAB: Cuma (C) -->
+    <div id="tab-content-cuma" class="tab-content hidden space-y-3">
       <div class="flex items-center justify-between px-1">
         <div>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">3. GÜN // PROGRAM C</h3>
-          <p class="text-xs text-zinc-400">Göğüs Hacmi & 3D Omuz Odaklı Antrenman</p>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Cuma // Program C</h3>
+          <p class="text-xs text-zinc-400">Üst Göğüs Hacmi & 3D Omuz Detay</p>
         </div>
         <span
           class="text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
           6 Egzersiz
         </span>
       </div>
-      <div id="workout-list-day3" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="workout-list-cuma" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
 
     <!-- TAB: Beslenme -->
@@ -310,11 +349,11 @@
           <div class="flex gap-2">
             <div
               class="bg-zinc-900 px-3 py-1.5 rounded-xl border border-white/5 font-mono text-xs font-bold text-emerald-400">
-              ~3000 KCAL
+              3000 KCAL
             </div>
             <div
               class="bg-zinc-900 px-3 py-1.5 rounded-xl border border-white/5 font-mono text-xs font-bold text-cyan-400">
-              ~160G PROTEİN
+              160G PROTEİN
             </div>
           </div>
         </div>
@@ -339,7 +378,7 @@
     <!-- TAB: Kilo Kaydı -->
     <div id="tab-content-weight" class="tab-content hidden space-y-4">
       <div class="glass-card rounded-2xl p-5 border border-white/[0.08]">
-        <h3 class="text-base font-bold text-white font-mono mb-4">Haftalık Tartı & İlerleme Geçmişi</h3>
+        <h3 class="text-base font-bold text-white font-mono mb-4">Haftalık Tartı & İlerleme Günlüğü</h3>
 
         <!-- Weight Input Form -->
         <form onsubmit="handleAddWeight(event)"
@@ -414,7 +453,7 @@
   <div id="exerciseModal"
     class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div
-      class="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      class="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-fade-in">
 
       <!-- Modal Header -->
       <div class="p-4 border-b border-white/10 flex items-center justify-between bg-zinc-950">
@@ -437,8 +476,7 @@
 
         <!-- Target Muscles -->
         <div>
-          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 mb-1">Çalışan Hedef Kas
-            Grubu</h5>
+          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 mb-1">Hedef Kas Lifleri</h5>
           <p id="modalMuscles"
             class="text-xs text-zinc-300 bg-zinc-950/80 p-3 rounded-lg border border-white/5 font-sans leading-relaxed">
           </p>
@@ -446,8 +484,8 @@
 
         <!-- Biomechanical Form Tips -->
         <div>
-          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">Doğru Form Püf
-            Noktaları</h5>
+          <h5 class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">Biyomekanik & Doğru
+            Form</h5>
           <ul id="modalFormTips"
             class="text-xs text-zinc-300 space-y-1.5 list-disc list-inside bg-zinc-950/80 p-3 rounded-lg border border-white/5 leading-relaxed">
           </ul>
@@ -459,15 +497,15 @@
 
   <!-- ==================== DATA & APP CONTROLLER ==================== -->
   <script>
-    // 1. WORKOUT DATABASE (Full Body / Üst Vücut A/B/C)
+    // 1. WORKOUT DATABASE (Full Body A/B/C)
     const WORKOUT_DATA = {
-      day1: [
+      pzt: [
         {
-          id: 'day1-1',
+          id: 'pzt-1',
           name: 'Dumbbell Bench / Floor Press',
           sets: '4 set x 8-12 tekrar',
-          target: 'Göğüs & Triceps',
-          muscles: 'Büyük Göğüs Kası (Pectoralis Major), Ön Omuz (Anterior Deltoid), Triceps Brachii',
+          target: 'Göğüs (Pectoralis Major)',
+          muscles: 'Büyük Göğüs Kası, Ön Omuz (Anterior Deltoid), Triceps Brachii',
           svgType: 'press',
           tips: [
             'Dirseklerinizi gövdenize tam 90 derece dik açmak yerine 45-60 derece açıda tutun.',
@@ -476,19 +514,19 @@
           ]
         },
         {
-          id: 'day1-2',
+          id: 'pzt-2',
           name: 'Incline Dumbbell Press (Yastıklı)',
           sets: '3 set x 10-12 tekrar',
-          target: 'Üst Göğüs Odaklı',
-          muscles: 'Üst Göğüs Lifi (Clavicular Pectoralis), Ön Omuz',
+          target: 'Üst Göğüs (Clavicular)',
+          muscles: 'Üst Göğüs Lifi, Ön Omuz',
           svgType: 'incline',
           tips: [
             'Sırt arkasına 30 derece eğim verecek şekilde yastık yerleştirin.',
-            'Dambılları üst göğüs hizasına doğru açıyla indirin.'
+            'Dambılları üst göğüs hizasına doğru indirin.'
           ]
         },
         {
-          id: 'day1-3',
+          id: 'pzt-3',
           name: 'Seated Dumbbell Shoulder Press',
           sets: '4 set x 8-10 tekrar',
           target: 'Ön & Yan Omuz',
@@ -500,7 +538,7 @@
           ]
         },
         {
-          id: 'day1-4',
+          id: 'pzt-4',
           name: 'Dumbbell Lateral Raise',
           sets: '4 set x 12-15 tekrar',
           target: 'Yan Omuz Genişliği',
@@ -512,7 +550,7 @@
           ]
         },
         {
-          id: 'day1-5',
+          id: 'pzt-5',
           name: 'Goblet Squat (Dambıl)',
           sets: '3 set x 10-12 tekrar',
           target: 'Alt Vücut & Core',
@@ -524,7 +562,7 @@
           ]
         },
         {
-          id: 'day1-6',
+          id: 'pzt-6',
           name: 'Overhead Dumbbell Triceps Extension',
           sets: '3 set x 10-12 tekrar',
           target: 'Arka Kol (Uzun Baş)',
@@ -535,9 +573,9 @@
           ]
         }
       ],
-      day2: [
+      cars: [
         {
-          id: 'day2-1',
+          id: 'cars-1',
           name: 'One-Arm Dumbbell Row',
           sets: '4 set x 8-12 tekrar',
           target: 'Kanat & Sırt Hacmi',
@@ -549,7 +587,7 @@
           ]
         },
         {
-          id: 'day2-2',
+          id: 'cars-2',
           name: 'Dumbbell Romanian Deadlift',
           sets: '3 set x 10-12 tekrar',
           target: 'Arka Bacak & Bel',
@@ -561,7 +599,7 @@
           ]
         },
         {
-          id: 'day2-3',
+          id: 'cars-3',
           name: 'Dumbbell Shrugs',
           sets: '3 set x 12-15 tekrar',
           target: 'Üst Sırt & Trapez',
@@ -572,10 +610,10 @@
           ]
         },
         {
-          id: 'day2-4',
+          id: 'cars-4',
           name: 'Lean-Away Lateral Raise',
           sets: '4 set x 12-15 tekrar',
-          target: 'Yan Omuz Kalınlığı',
+          target: 'Yan Omuz 3D Hacim',
           muscles: 'Lateral Deltoid',
           svgType: 'lateral_raise',
           tips: [
@@ -583,7 +621,7 @@
           ]
         },
         {
-          id: 'day2-5',
+          id: 'cars-5',
           name: 'Dumbbell Standing Biceps Curl',
           sets: '3 set x 10-12 tekrar',
           target: 'Ön Kol (Biceps)',
@@ -594,7 +632,7 @@
           ]
         },
         {
-          id: 'day2-6',
+          id: 'cars-6',
           name: 'Plank Hold',
           sets: '3 set x 45-60 saniye',
           target: 'Karın & Core Kararlılık',
@@ -605,9 +643,9 @@
           ]
         }
       ],
-      day3: [
+      cuma: [
         {
-          id: 'day3-1',
+          id: 'cuma-1',
           name: 'Dumbbell Heavy Floor Press',
           sets: '4 set x 6-10 tekrar',
           target: 'Göğüs Güç & Kalınlık',
@@ -618,10 +656,10 @@
           ]
         },
         {
-          id: 'day3-2',
+          id: 'cuma-2',
           name: 'Dumbbell Flyes (Zemin/Sehpa)',
           sets: '3 set x 10-12 tekrar',
-          target: 'Göğüs Hacmi & Genişlik',
+          target: 'Göğüs Esnetme & Genişlik',
           muscles: 'Outer Pectoralis Major',
           svgType: 'flye',
           tips: [
@@ -629,7 +667,7 @@
           ]
         },
         {
-          id: 'day3-3',
+          id: 'cuma-3',
           name: 'Dumbbell Arnold Press',
           sets: '4 set x 8-10 tekrar',
           target: '3D Omuz Tüm Başlar',
@@ -640,10 +678,10 @@
           ]
         },
         {
-          id: 'day3-4',
+          id: 'cuma-4',
           name: 'Bent-Over Rear Delt Fly',
           sets: '4 set x 12-15 tekrar',
-          target: 'Arka Omuz Odaklı',
+          target: 'Arka Omuz & Üst Sırt',
           muscles: 'Posterior Deltoid',
           svgType: 'rear_delt',
           tips: [
@@ -651,7 +689,7 @@
           ]
         },
         {
-          id: 'day3-5',
+          id: 'cuma-5',
           name: 'Dumbbell Hammer Curl',
           sets: '3 set x 10-12 tekrar',
           target: 'Ön Kol & Biceps Kalınlığı',
@@ -662,7 +700,7 @@
           ]
         },
         {
-          id: 'day3-6',
+          id: 'cuma-6',
           name: 'Lying Dumbbell Pullover',
           sets: '3 set x 10-12 tekrar',
           target: 'Göğüs Kafesi Genişletme & Lat',
@@ -675,51 +713,51 @@
       ]
     };
 
-    // 2. NUTRITION DATABASE (5 Ana Esnek Doğal Öğün)
+    // 2. NUTRITION DATABASE (5 Natural Meals)
     const NUTRITION_MEALS = [
       {
         id: 'meal-1',
-        title: '1. Kahvaltı // Anabolik Başlangıç (Ev)',
+        title: '1. Kahvaltı // Yüksek Anabolik Başlangıç',
         calories: '~750 kcal',
         protein: '~45g Protein',
-        details: '4 Adet Yumurta + Yulaf Kasesi (80-100g Yulaf, Süt, 1 Muz, Süzme Bal) + Tam Buğday Ekmeği + Beyaz Peynir.',
+        details: '4 Adet Tam Haşlanmış/Omlet Yumurta + 80-100g Yulaf Kasesi (Süt, 1 Adet Muz, 1 YK Süzme Bal) + 2 Dilim Tam Buğday Ekmeği + Tam Yağlı Beyaz Peynir.',
         icon: 'fa-egg'
       },
       {
         id: 'meal-2',
-        title: '2. Öğle Yemeği // Ofis Tabldot Protein',
+        title: '2. Öğle Yemeği // Ofis Tabldot Yakıtı',
         calories: '~700 kcal',
         protein: '~35g Protein',
-        details: 'Ofis Tabldot Menüsünden Ana Protein Yemeği (Tavuk/Et/Köfte/Sulu Et) + Bol Karbonhidrat (Pilav/Bulgur/Makarna) + Yoğurt/Çorba.',
-        icon: 'fa-briefcase'
+        details: 'Ofis menüsünden Ana Protein Yemeği (Tavuk/Et/Köfte/Sulu Et) + Bol Karbonhidrat (Pilav/Bulgur/Makarna) + Yoğurt & Çorba.',
+        icon: 'fa-utensils'
       },
       {
         id: 'meal-3',
-        title: '3. İş Çıkışı Ara Öğün // Yakıt Takviyesi',
+        title: '3. İş Çıkışı Ara Öğün // Antrenman Öncesi',
         calories: '~450 kcal',
         protein: '~15g Protein',
-        details: '1 Büyük Muz + 2 YK %100 Doğal Fıstık Ezmeli Ekmek + 1 Avuç Çiğ Badem veya Ceviz.',
+        details: '1 Büyük Muz + 2 Yemek Kaşığı %100 Doğal Fıstık Ezmesi (Ekmek arası) + 1 Avuç Çiğ Badem veya Ceviz.',
         icon: 'fa-apple-whole'
       },
       {
         id: 'meal-4',
-        title: '4. Akşam Yemeği // Ana Kas Yapıcı (Ev)',
+        title: '4. Akşam Yemeği // Kas Yapıcı Ana Öğün',
         calories: '~750 kcal',
         protein: '~45g Protein',
-        details: '200-250g Tavuk Göğsü / Ton Balığı + 300g Pişmiş Pirinç veya Patates + Ev Yapımı Yoğurt + Bol Salata.',
-        icon: 'fa-utensils'
+        details: '200-250g Tavuk Göğsü / Ton Balığı / Izgara Köfte + 300g Pişmiş Pirinç veya Patates + 1 Kase Ev Yapımı Yoğurt + Bol Zeytinyağlı Salata.',
+        icon: 'fa-drumstick-bite'
       },
       {
         id: 'meal-5',
-        title: '5. Gece Kapanış // Doğal Kazein & Onarım',
+        title: '5. Gece Kapanış // Gece Boyu Kazein',
         calories: '~350 kcal',
         protein: '~25g Protein',
-        details: '150g Lor Peyniri veya Süzme Yoğurt + 1 YK Süzme Bal & 3-4 Tam Ceviz İçi.',
+        details: '150g Süzme Yoğurt veya Lor Peyniri + 1 YK Süzme Bal + 3-4 Tam Ceviz İçi.',
         icon: 'fa-moon'
       }
     ];
 
-    // SVG GENERATOR (Egzersiz İllüstrasyonları)
+    // SVG GENERATOR
     function getExerciseSvg(type) {
       const svgHeader = `<svg viewBox="0 0 200 130" class="w-full h-32 text-emerald-400 fill-current stroke-current">`;
       const svgFooter = `</svg>`;
@@ -780,7 +818,7 @@
 
     // ==================== RENDERING ENGINE ====================
 
-    let activeTab = 'day1';
+    let activeTab = 'pzt';
 
     function switchTab(tabId) {
       activeTab = tabId;
@@ -832,13 +870,13 @@
                 />
               </div>
               <p class="text-xs text-zinc-400 font-mono mb-2">${ex.sets}</p>
-              <span class="inline-block text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-zinc-900 text-emerald-400/90 border border-emerald-500/20">
+              <span class="inline-block text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-white/5">
                 ${ex.target}
               </span>
             </div>
 
             <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2">
-              <span class="text-xs text-zinc-400 font-mono">Basılan Ağırlık:</span>
+              <span class="text-xs text-zinc-400 font-mono">Ağırlık:</span>
               <div class="flex items-center gap-1.5">
                 <input 
                   type="number" 
@@ -940,9 +978,9 @@
 
     function renderAll() {
       renderProfile();
-      renderWorkouts('day1');
-      renderWorkouts('day2');
-      renderWorkouts('day3');
+      renderWorkouts('pzt');
+      renderWorkouts('cars');
+      renderWorkouts('cuma');
       renderNutrition();
       renderWeightLogs();
     }
@@ -994,7 +1032,7 @@
     }
 
     function confirmResetWeek() {
-      if (confirm('Tüm antrenman ve beslenme tamamlandı işaretleri sıfırlansın mı?')) {
+      if (confirm('Tüm haftalık antrenman ve beslenme tamamlandı işaretleri sıfırlansın mı?')) {
         appState.workout_checks = {};
         appState.meal_checks = {};
         saveState();
@@ -1062,7 +1100,7 @@
       const dateInput = document.getElementById('weightDateInput');
       if (dateInput) dateInput.value = today;
 
-      switchTab('day1');
+      switchTab('pzt');
       renderAll();
     });
   </script>
