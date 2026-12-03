@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hypertrophy" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>Üst Vücut & Alışkanlık Takibi</title>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #141416;
+      --surface-elevated: #1C1C1F;
+      --border: #27272A;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #F4F4F5;
+      --accent-text: #0A0A0A;
+      --success: #34D399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --danger: #F87171;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 32px);
+      padding-left: 16px;
+      padding-right: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .title-group h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .reset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-btn:active {
+      background: var(--surface-elevated);
+    }
+
+    /* Segmented Control (Apple Style) */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 20px;
+    }
+
+    .segment-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segment-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Day Pills */
+    .day-selector {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .day-selector::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 1;
+      min-width: 74px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill .day-name {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .day-pill .day-focus {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .day-pill.active .day-focus {
+      color: #52525B;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      margin-top: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-header span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Cards & Items */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .checkbox.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .checkbox svg {
+      width: 14px;
+      height: 14px;
+      stroke: #0A0A0A;
+      stroke-width: 2.5;
+      fill: none;
+      opacity: 0;
+    }
+
+    .checkbox.checked svg {
+      opacity: 1;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.15s ease;
+    }
+
+    .item-row.completed .item-title {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rep-input {
+      width: 64px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .rep-input:focus {
+      outline: none;
+      border-color: var(--text-secondary);
+    }
+
+    .info-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Weight Tracker */
+    .weight-box {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .weight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .stat-val.positive {
+      color: var(--success);
+    }
+
+    .weight-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .weight-form input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .weight-form button {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .weight-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .weight-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weight-tag b {
+      color: var(--text-primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      margin-bottom: var(--safe-bottom);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-sheet h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-sheet .modal-target {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal-sheet p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .modal-close {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-group">
+      <h1>Üst Vücut Planı</h1>
+      <p>188 cm • Başlangıç: 76.0 kg • Hedef: 85+ kg</p>
+    </div>
+    <button class="reset-btn" onclick="resetDailyChecks()">Günü Sıfırla</button>
+  </header>
+
+  <!-- Phase Switcher -->
+  <div class="segmented-control">
+    <button class="segment-btn active" id="btn-phase1" onclick="setPhase('phase1')">Faz 1: Geçiş (2 Hafta)</button>
+    <button class="segment-btn" id="btn-phase2" onclick="setPhase('phase2')">Faz 2: Ana Program (2 Ay)</button>
+  </div>
+
+  <!-- Day Selector -->
+  <div class="day-selector" id="day-selector"></div>
+
+  <!-- Workout List -->
+  <div class="section-header">
+    <h2 id="workout-heading">Antrenman Hareketleri</h2>
+    <span id="workout-progress">0/0</span>
+  </div>
+  <div class="card" id="workout-list"></div>
+
+  <!-- Nutrition & Daily Habits -->
+  <div class="section-header">
+    <h2>Günlük Beslenme & Alışkanlıklar</h2>
+    <span id="habit-progress">0/6</span>
+  </div>
+  <div class="card" id="habit-list"></div>
+
+  <!-- Weight Tracker -->
+  <div class="section-header">
+    <h2>Kilo Takibi (Aç Karnına)</h2>
+    <span>Haftalık Kontrol</span>
+  </div>
+  <div class="card">
+    <div class="weight-box">
+      <div class="weight-stats">
+        <div class="stat-card">
+          <div class="stat-label">Başlangıç</div>
+          <div class="stat-val">76.0 kg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Güncel</div>
+          <div class="stat-val" id="current-weight">76.0 kg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Değişim</div>
+          <div class="stat-val" id="weight-diff">0.0 kg</div>
+        </div>
+      </div>
+
+      <div class="weight-form">
+        <input type="number" step="0.1" id="weight-input" placeholder="Yeni kilo (örn: 76.8)" />
+        <button onclick="addWeight()">Kaydet</button>
+      </div>
+
+      <div class="weight-history" id="weight-history"></div>
+    </div>
+  </div>
+
+  <!-- Form Guide Modal -->
+  <div class="modal-backdrop" id="form-modal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="modal-title">Hareket Adı</h3>
+      <span class="modal-target" id="modal-target">Hedef Bölge</span>
+      <p id="modal-desc">Açıklama</p>
+      <button class="modal-close" onclick="closeModal()">Anladım</button>
+    </div>
+  </div>
+
+  <script>
+    const PROGRAM_DATA = {
+      phase1: {
+        days: [
+          {
+            id: 'p1_d1',
+            name: '1. Gün',
+            focus: 'İtiş & Omuz',
+            exercises: [
+              { id: 'p1_1', name: 'Diz Üstü Şınav', sets: '3 Set x 8-10', target: 'Göğüs & Arka Kol', tip: 'Dizler yerde, gövde düz çizgi halinde. Göğsünü yere tam yaklaştırıp kontrollü it. Formu bozma.' },
+              { id: 'p1_2', name: 'Pike Push-Up (Hafif Açı)', sets: '3 Set x 6-8', target: 'Ön & Yan Omuz', tip: 'Kalçanı hafif yukarı kaldırarak ters V pozisyonu al. Başının tepesini ellerinin önüne yaklaştırıp it.' },
+              { id: 'p1_3', name: 'Sandalye Dips (Diz Bükülü)', sets: '3 Set x 8-10', target: 'Arka Kol (Triceps)', tip: 'Eller arkanda sandalye/koltuk kenarında, dizler bükülü. Dirsekleri yanlara açmadan geriye doğru 90 derece bük.' },
+              { id: 'p1_4', name: 'Dead Hang / Kapı Tutuşu', sets: '3 Set x 15 sn', target: 'Kavrama & Ön Kol', tip: 'Barfiks barı varsa sadece tutun ve ayaklarını yerden kes. Yoksa kapı havlusunu sıkıca kavrayıp geriye yaslanarak tutuşunu alıştır.' }
+            ]
+          },
+          {
+            id: 'p1_d2',
+            name: '2. Gün',
+            focus: 'Çekiş & Sırt',
+            exercises: [
+              { id: 'p1_5', name: 'Kapı Havlusu Çekişi (Towel Row)', sets: '3 Set x 10-12', target: 'Sırt Kanat & Biceps', tip: 'Sağlam bir havluyu açık kapının iki koluna geçir. Ayaklarını kapı dibine daya, geriye yaslan ve kürek kemiklerini sıkarak kendini çek.' },
+              { id: 'p1_6', name: 'Yerde Ters Kar Meleği', sets: '3 Set x 12-15', target: 'Üst Sırt & Arka Omuz', tip: 'Yüzüstü uzan, göğsünü yerden hafif kaldır. Kollarını baş üzerinden kalçana doğru geniş yay çizerek götür.' },
+              { id: 'p1_7', name: 'Havlu Biceps Çekişi', sets: '3 Set x 10', target: 'Ön Kol (Biceps)', tip: 'Kapı havlusunu avuç içlerin yukarı bakacak şekilde tut. Dirseklerini sabit tutup kendini sadece kollarınla çek.' },
+              { id: 'p1_8', name: 'Plank', sets: '3 Set x 30 sn', target: 'Core / Karın', tip: 'Dirsekler omuz altında, bel çukuru oluşturmadan karın ve kalçayı sıkı tut.' }
+            ]
+          },
+          {
+            id: 'p1_d3',
+            name: '3. Gün',
+            focus: 'Üst Vücut Karma',
+            exercises: [
+              { id: 'p1_9', name: 'Nizami Şınav (Zorlanınca Dizde)', sets: '3 Set x 6-10', target: 'Göğüs & Omuz', tip: 'Nizami şınavla başla, form bozulduğu an dizlerini yere koyup seti tamamla.' },
+              { id: 'p1_10', name: 'Kapı Havlusu Çekişi', sets: '3 Set x 10-12', target: 'Sırt & Kol', tip: 'Çekiş tepe noktasında 1 saniye bekle, inerken 2 saniyede yavaşça bırak.' },
+              { id: 'p1_11', name: 'Elmas Şınav (Diz Üstü)', sets: '2 Set x 8-10', target: 'Arka Kol Kalınlığı', tip: 'Baş ve işaret parmaklarını göğsünün altında birleştir. Dirsekleri gövdeye yakın tutarak arka kolu hedefle.' },
+              { id: 'p1_12', name: 'Yatarak Bacak Kaldırma', sets: '3 Set x 12', target: 'Alt Karın', tip: 'Sırtüstü uzan, belini yere bastırarak bacaklarını düz şekilde kaldırıp yavaşça indir.' }
+            ]
+          }
+        ]
+      },
+      phase2: {
+        days: [
+          {
+            id: 'p2_d1',
+            name: 'Pazartesi',
+            focus: 'İtiş (Omuz/Kol)',
+            exercises: [
+              { id: 'p2_1', name: 'Pike Push-Up (Omuz Şınavı)', sets: '4 Set x 8-12', target: 'Omuz Genişliği', tip: 'Kalça yüksekte ters V formu. İlerledikçe ellerinin altına kalın kitap koyarak hareket derinliğini artır.' },
+              { id: 'p2_2', name: 'Ayaklar Yüksekte Şınav', sets: '4 Set x 12-15', target: 'Üst Göğüs & Ön Omuz', tip: 'Ayaklarını koltuk veya sandalyeye koy. Üst göğüs ve omuz başlarını dolduran ana harekettir.' },
+              { id: 'p2_3', name: 'Elmas Şınav (Diamond)', sets: '3 Set x 10-15', target: 'Arka Kol Kalınlığı', tip: 'Eller göğüs altında bitişik. Kola yandan bakıldığında kalınlık veren triceps kasını izole eder.' },
+              { id: 'p2_4', name: 'Sandalye Dips (Ayaklar Düz)', sets: '3 Set x 12-15', target: 'Arka Kol Bitiriş', tip: 'Bacaklarını öne düz uzat, inerken 2 saniye frenle ve tepe noktada arka kolu sık.' }
+            ]
+          },
+          {
+            id: 'p2_d2',
+            name: 'Salı',
+            focus: 'Çekiş (Üçgen Sırt)',
+            exercises: [
+              { id: 'p2_5', name: 'Barfiks / Negatif Barfiks', sets: '4 Set x 6-10', target: 'Kanat & Biceps', tip: 'Barfiks varsa avuç içleri sana dönük çek. Çekemiyorsan sandalyeden zıplayıp 4 saniyede yavaşça in.' },
+              { id: 'p2_6', name: 'Kapı Havlusu Tek Kol Çekişi', sets: '4 Set x 10-12', target: 'Sırt Genişliği', tip: 'Barfiks yoksa kapı havlusunu tek elle veya dar tutuşla çekerek kanat kaslarını maksimum gerilime sok.' },
+              { id: 'p2_7', name: 'Havlu Biceps Curl', sets: '3 Set x 10-12', target: 'Ön Kol (Biceps)', tip: 'Avuç içleri tavana dönük, dirsekler sabit. Biceps tepe noktasını sıkarak çek.' },
+              { id: 'p2_8', name: 'Mekik + Plank Süperseti', sets: '3 Tur (20 + 60sn)', target: 'Core & Bel Sıkılaşma', tip: '20 kontrollü mekik sonrası hiç dinlenmeden 60 saniye plank pozisyonunda bekle.' }
+            ]
+          },
+          {
+            id: 'p2_d3',
+            name: 'Perşembe',
+            focus: 'İtiş (Hacim)',
+            exercises: [
+              { id: 'p2_9', name: 'Pike Push-Up (Derin)', sets: '4 Set x 10-12', target: '3D Omuz Başı', tip: 'Omuzları yuvarlaklaştırmak için dirsekleri dışa aşırı açmadan kontrollü inip kalk.' },
+              { id: 'p2_10', name: 'Geniş Tutuş Nizami Şınav', sets: '4 Set x 15+', target: 'Göğüs Genişliği', tip: 'Elleri omuz genişliğinden biraz daha açık yerleştir, göğüs kaslarını tam esnet.' },
+              { id: 'p2_11', name: 'Elmas Şınav', sets: '3 Set x 10-15', target: 'Triceps Hacmi', tip: 'Tükenişe 1 tekrar kala dur, set aralarını 60 saniyede tut.' },
+              { id: 'p2_12', name: 'Sandalye Dips', sets: '3 Set x 15', target: 'Arka Kol Pompa', tip: 'Son sette yapabildiğin maksimum tekrara çık.' }
+            ]
+          },
+          {
+            id: 'p2_d4',
+            name: 'Cuma',
+            focus: 'Çekiş & Postür',
+            exercises: [
+              { id: 'p2_13', name: 'Chin-up / Kapı Havlusu Çekişi', sets: '4 Set x 10-12', target: 'Kanat & Ön Kol', tip: 'Haftanın son çekiş gününde maksimum tekrar hacmine odaklan.' },
+              { id: 'p2_14', name: 'Yerde Ters Kar Meleği (Yavaş)', sets: '4 Set x 15', target: 'Arka Omuz & Sırt', tip: 'Kürek kemiklerini birbirine yaklaştır, duruşunu dikleştirir ve omuzu geniş gösterir.' },
+              { id: 'p2_15', name: 'Havlu Biceps Curl', sets: '3 Set x 12', target: 'Kol Kalınlığı', tip: 'İniş fazını 3 saniyeye yayarak ön kolda yanma sağla.' },
+              { id: 'p2_16', name: 'Yatarak Bacak Kaldırma + Plank', sets: '3 Tur (15 + 60sn)', target: 'Alt Karın & Core', tip: 'Bel boşluğunu yere sabitle, nefes kontrolünü koru.' }
+            ]
+          }
+        ]
+      }
+    };
+
+    const HABITS = [
+      { id: 'h_morning', title: 'Sabah: 3-4 Yumurta + Yulaf / Ekmek', meta: 'Güne yüksek protein ve enerji ile başlangıç' },
+      { id: 'h_lunch', title: 'Öğle: Et / Tavuk / Baklagil + Karbonhidrat', meta: 'Tabaktaki proteinin tamamını bitir' },
+      { id: 'h_dinner', title: 'Akşam: Tavuk / Ton Balığı / Kıyma + Basmati/Bulgur', meta: 'Ana kas onarımı öğünü (Yoğurt ekle)' },
+      { id: 'h_night', title: 'Gece: 1 Kase Lor / Süzme Yoğurt + Ceviz/Badem', meta: 'Kalori fazlası ve gece boyu protein desteği' },
+      { id: 'h_clean', title: 'Tuzsuz & Paketli Şekersiz Beslenme', meta: 'Kortizon kaynaklı ödem ve kan şekeri kontrolü' },
+      { id: 'h_water', title: 'En Az 2.5 - 3 Litre Su', meta: 'Tuzsuz dönemde tansiyon ve kas dolgunluğu için' }
+    ];
+
+    const STORAGE_KEY = 'ayberk_hypertrophy_v1';
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      phase: 'phase1',
+      selectedDayId: 'p1_d1',
+      completedExercises: {},
+      reps: {},
+      completedHabits: {},
+      weights: [
+        { date: 'Başlangıç', val: 76.0 }
+      ]
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function setPhase(phase) {
+      state.phase = phase;
+      state.selectedDayId = PROGRAM_DATA[phase].days[0].id;
+      saveState();
+      render();
+    }
+
+    function selectDay(dayId) {
+      state.selectedDayId = dayId;
+      saveState();
+      render();
+    }
+
+    function toggleExercise(id) {
+      state.completedExercises[id] = !state.completedExercises[id];
+      saveState();
+      render();
+    }
+
+    function updateRep(id, value) {
+      state.reps[id] = value;
+      saveState();
+    }
+
+    function toggleHabit(id) {
+      state.completedHabits[id] = !state.completedHabits[id];
+      saveState();
+      render();
+    }
+
+    function resetDailyChecks() {
+      if (!confirm('Bugünkü antrenman ve beslenme tikleri sıfırlansın mı? (Tekrar kayıtların ve kilo geçmişin korunur)')) return;
+      state.completedExercises = {};
+      state.completedHabits = {};
+      saveState();
+      render();
+    }
+
+    function addWeight() {
+      const input = document.getElementById('weight-input');
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 40 || val > 200) return;
+
+      const today = new Date();
+      const dateStr = `${today.getDate()}.${today.getMonth() + 1}`;
+      state.weights.push({ date: dateStr, val: val });
+      input.value = '';
+      saveState();
+      renderWeights();
+    }
+
+    function openModal(ex) {
+      document.getElementById('modal-title').innerText = ex.name;
+      document.getElementById('modal-target').innerText = `Hedef: ${ex.target} • ${ex.sets}`;
+      document.getElementById('modal-desc').innerText = ex.tip;
+      document.getElementById('form-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('form-modal').classList.remove('open');
+    }
+
+    function render() {
+      // Phase buttons
+      document.getElementById('btn-phase1').classList.toggle('active', state.phase === 'phase1');
+      document.getElementById('btn-phase2').classList.toggle('active', state.phase === 'phase2');
+
+      // Days
+      const days = PROGRAM_DATA[state.phase].days;
+      const daySelector = document.getElementById('day-selector');
+      daySelector.innerHTML = '';
+
+      days.forEach(d => {
+        const btn = document.createElement('div');
+        btn.className = `day-pill ${state.selectedDayId === d.id ? 'active' : ''}`;
+        btn.onclick = () => selectDay(d.id);
+        btn.innerHTML = `<span class="day-name">${d.name}</span><span class="day-focus">${d.focus}</span>`;
+        daySelector.appendChild(btn);
+      });
+
+      // Exercises
+      const activeDay = days.find(d => d.id === state.selectedDayId) || days[0];
+      const workoutList = document.getElementById('workout-list');
+      workoutList.innerHTML = '';
+
+      let doneExCount = 0;
+      activeDay.exercises.forEach(ex => {
+        const isDone = !!state.completedExercises[ex.id];
+        if (isDone) doneExCount++;
+
+        const row = document.createElement('div');
+        row.className = `item-row ${isDone ? 'completed' : ''}`;
+
+        const left = document.createElement('div');
+        left.className = 'item-left';
+        left.onclick = () => toggleExercise(ex.id);
+        left.innerHTML = `
+          <div class="checkbox ${isDone ? 'checked' : ''}">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="item-info">
+            <div class="item-title">${ex.name}</div>
+            <div class="item-meta">${ex.sets} • ${ex.target}</div>
+          </div>
+        `;
+
+        const right = document.createElement('div');
+        right.className = 'item-right';
+
+        const repInput = document.createElement('input');
+        repInput.type = 'text';
+        repInput.className = 'rep-input';
+        repInput.placeholder = 'Tekrar';
+        repInput.value = state.reps[ex.id] || '';
+        repInput.oninput = (e) => updateRep(ex.id, e.target.value);
+
+        const infoBtn = document.createElement('button');
+        infoBtn.className = 'info-btn';
+        infoBtn.innerText = 'Form';
+        infoBtn.onclick = () => openModal(ex);
+
+        right.appendChild(repInput);
+        right.appendChild(infoBtn);
+        row.appendChild(left);
+        row.appendChild(right);
+        workoutList.appendChild(row);
+      });
+
+      document.getElementById('workout-heading').innerText = `${activeDay.name} — ${activeDay.focus}`;
+      document.getElementById('workout-progress').innerText = `${doneExCount}/${activeDay.exercises.length}`;
+
+      // Habits
+      const habitList = document.getElementById('habit-list');
+      habitList.innerHTML = '';
+      let doneHabitCount = 0;
+
+      HABITS.forEach(h => {
+        const isDone = !!state.completedHabits[h.id];
+        if (isDone) doneHabitCount++;
+
+        const row = document.createElement('div');
+        row.className = `item-row ${isDone ? 'completed' : ''}`;
+        row.innerHTML = `
+          <div class="item-left" onclick="toggleHabit('${h.id}')">
+            <div class="checkbox ${isDone ? 'checked' : ''}">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="item-info">
+              <div class="item-title">${h.title}</div>
+              <div class="item-meta">${h.meta}</div>
+            </div>
+          </div>
+        `;
+        habitList.appendChild(row);
+      });
+
+      document.getElementById('habit-progress').innerText = `${doneHabitCount}/${HABITS.length}`;
+
+      renderWeights();
+    }
+
+    function renderWeights() {
+      const start = state.weights[0].val;
+      const latest = state.weights[state.weights.length - 1].val;
+      const diff = (latest - start).toFixed(1);
+
+      document.getElementById('current-weight').innerText = `${latest.toFixed(1)} kg`;
+      const diffEl = document.getElementById('weight-diff');
+      diffEl.innerText = `${diff > 0 ? '+' : ''}${diff} kg`;
+      diffEl.className = `stat-val ${diff > 0 ? 'positive' : ''}`;
+
+      const historyEl = document.getElementById('weight-history');
+      historyEl.innerHTML = state.weights.slice(-6).map(w => `
+        <div class="weight-tag">${w.date}: <b>${w.val.toFixed(1)} kg</b></div>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
