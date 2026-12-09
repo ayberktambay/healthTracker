@@ -81,7 +81,7 @@
       background: var(--surface-elevated);
     }
 
-    /* Segmented Control (Apple Style) */
+    /* Segmented Control */
     .segmented-control {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -190,9 +190,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
-      gap: 12px;
+      gap: 10px;
     }
 
     .item-row:last-child {
@@ -202,9 +202,10 @@
     .item-left {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       flex: 1;
       cursor: pointer;
+      min-width: 0;
     }
 
     .checkbox {
@@ -240,6 +241,7 @@
 
     .item-info {
       flex: 1;
+      min-width: 0;
     }
 
     .item-title {
@@ -247,6 +249,7 @@
       font-weight: 600;
       color: var(--text-primary);
       transition: color 0.15s ease;
+      line-height: 1.3;
     }
 
     .item-row.completed .item-title {
@@ -263,17 +266,18 @@
     .item-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .rep-input {
-      width: 64px;
+      width: 56px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 6px 8px;
+      padding: 6px 6px;
       border-radius: 8px;
       text-align: center;
     }
@@ -283,15 +287,32 @@
       border-color: var(--text-secondary);
     }
 
-    .info-btn {
-      background: var(--surface-elevated);
+    /* Animated Thumbnail Button */
+    .thumb-btn {
+      width: 46px;
+      height: 38px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 9px;
-      border-radius: 8px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      padding: 3px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .thumb-btn:active {
+      transform: scale(0.94);
+      border-color: var(--success);
+    }
+
+    .thumb-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* Weight Tracker */
@@ -383,8 +404,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -399,7 +421,7 @@
     .modal-sheet {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       width: 100%;
       max-width: 500px;
       padding: 20px;
@@ -408,21 +430,55 @@
     }
 
     @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
+      from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
+    .modal-visual-box {
+      width: 100%;
+      height: 185px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 12px;
+      position: relative;
+    }
+
+    .modal-visual-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 310px;
+    }
+
+    .tempo-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
     .modal-sheet h3 {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .modal-sheet .modal-target {
       font-size: 12px;
       color: var(--success);
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: block;
     }
 
@@ -444,6 +500,55 @@
       border-radius: 12px;
       cursor: pointer;
     }
+
+    /* ================= MOTION KEYFRAMES FOR SVG ANIMATIONS ================= */
+    @keyframes animPushupPivot {
+      0%, 100% { transform: rotate(0deg); }
+      55% { transform: rotate(13deg); }
+    }
+    @keyframes animKneePushup {
+      0%, 100% { transform: rotate(0deg); }
+      55% { transform: rotate(15deg); }
+    }
+    @keyframes animPike {
+      0%, 100% { transform: translate(0px, 0px); }
+      55% { transform: translate(6px, 14px); }
+    }
+    @keyframes animDips {
+      0%, 100% { transform: translateY(0px); }
+      55% { transform: translateY(15px); }
+    }
+    @keyframes animPullup {
+      0%, 100% { transform: translateY(18px); }
+      45%, 60% { transform: translateY(-2px); }
+    }
+    @keyframes animTowelRow {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+    @keyframes animSnowAngel {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-55deg); }
+    }
+    @keyframes animPlankPulse {
+      0%, 100% { opacity: 0.25; stroke-width: 5; }
+      50% { opacity: 0.9; stroke-width: 8; }
+    }
+    @keyframes animLegRaise {
+      0%, 100% { transform: rotate(62deg); }
+      50% { transform: rotate(0deg); }
+    }
+
+    .m-pushup { transform-origin: 36px 90px; animation: animPushupPivot 2.6s ease-in-out infinite; }
+    .m-decline { transform-origin: 48px 64px; animation: animPushupPivot 2.6s ease-in-out infinite; }
+    .m-knee { transform-origin: 82px 75px; animation: animKneePushup 2.6s ease-in-out infinite; }
+    .m-pike { animation: animPike 2.6s ease-in-out infinite; }
+    .m-dips { animation: animDips 2.5s ease-in-out infinite; }
+    .m-pullup { animation: animPullup 2.8s ease-in-out infinite; }
+    .m-row { transform-origin: 54px 92px; animation: animTowelRow 2.5s ease-in-out infinite; }
+    .m-angel { transform-origin: 136px 74px; animation: animSnowAngel 2.8s ease-in-out infinite; }
+    .m-plank { animation: animPlankPulse 2s ease-in-out infinite; }
+    .m-leg { transform-origin: 104px 84px; animation: animLegRaise 2.6s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -511,8 +616,12 @@
   </div>
 
   <!-- Form Guide Modal -->
-  <div class="modal-backdrop" id="form-modal" onclick="closeModal(event)">
+  <div class="modal-backdrop" id="form-modal" onclick="closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-visual-box">
+        <span class="tempo-badge" id="modal-tempo">Tempo: 2sn İn • 1sn İt</span>
+        <div id="modal-visual" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+      </div>
       <h3 id="modal-title">Hareket Adı</h3>
       <span class="modal-target" id="modal-target">Hedef Bölge</span>
       <p id="modal-desc">Açıklama</p>
@@ -521,6 +630,133 @@
   </div>
 
   <script>
+    const EXERCISE_SVGS = {
+      knee_pushup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <!-- Thighs on floor -->
+          <line x1="46" y1="92" x2="82" y2="75" stroke="#A1A1AA" stroke-width="4.5"/>
+          <!-- Moving Upper Body -->
+          <g class="m-knee">
+            <line x1="82" y1="75" x2="142" y2="48" stroke="#F4F4F5" stroke-width="5"/>
+            <circle cx="132" cy="54" r="7" fill="#34D399" opacity="0.4"/>
+            <line x1="142" y1="48" x2="146" y2="92" stroke="#34D399" stroke-width="4"/>
+            <circle cx="158" cy="40" r="8" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <!-- Fixed Hand Anchor -->
+          <circle cx="146" cy="92" r="3" fill="#34D399"/>
+        </svg>`,
+      pushup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <g class="m-pushup">
+            <line x1="36" y1="90" x2="146" y2="46" stroke="#F4F4F5" stroke-width="5"/>
+            <circle cx="135" cy="52" r="8" fill="#34D399" opacity="0.4"/>
+            <line x1="146" y1="46" x2="148" y2="92" stroke="#34D399" stroke-width="4"/>
+            <circle cx="162" cy="39" r="8" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <circle cx="36" cy="90" r="3" fill="#71717A"/>
+          <circle cx="148" cy="92" r="3" fill="#34D399"/>
+        </svg>`,
+      decline_pushup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <rect x="20" y="64" width="34" height="28" rx="3" stroke="#52525B" stroke-width="2" fill="#1C1C1F"/>
+          <g class="m-decline">
+            <line x1="48" y1="64" x2="145" y2="54" stroke="#F4F4F5" stroke-width="5"/>
+            <circle cx="136" cy="55" r="8" fill="#34D399" opacity="0.4"/>
+            <line x1="145" y1="54" x2="147" y2="92" stroke="#34D399" stroke-width="4"/>
+            <circle cx="161" cy="50" r="8" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <circle cx="147" cy="92" r="3" fill="#34D399"/>
+        </svg>`,
+      diamond_pushup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <g class="m-pushup">
+            <line x1="36" y1="90" x2="142" y2="48" stroke="#F4F4F5" stroke-width="5"/>
+            <line x1="142" y1="48" x2="134" y2="92" stroke="#34D399" stroke-width="4.5"/>
+            <circle cx="138" cy="68" r="7" fill="#34D399" opacity="0.45"/>
+            <circle cx="158" cy="40" r="8" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <polygon points="175,22 183,30 175,38 167,30" stroke="#34D399" stroke-width="2"/>
+        </svg>`,
+      pike_pushup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <g class="m-pike">
+            <line x1="48" y1="92" x2="96" y2="26" stroke="#A1A1AA" stroke-width="4.5"/>
+            <line x1="96" y1="26" x2="136" y2="62" stroke="#F4F4F5" stroke-width="5"/>
+            <line x1="136" y1="62" x2="146" y2="92" stroke="#34D399" stroke-width="4"/>
+            <circle cx="136" cy="62" r="8" fill="#34D399" opacity="0.45"/>
+            <circle cx="130" cy="76" r="7" stroke="#F4F4F5" stroke-width="2.5"/>
+          </g>
+          <circle cx="146" cy="92" r="3" fill="#34D399"/>
+        </svg>`,
+      bench_dips: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <rect x="30" y="54" width="32" height="38" rx="3" stroke="#52525B" stroke-width="2" fill="#1C1C1F"/>
+          <g class="m-dips">
+            <line x1="58" y1="54" x2="76" y2="70" stroke="#34D399" stroke-width="4"/>
+            <line x1="76" y1="42" x2="82" y2="74" stroke="#F4F4F5" stroke-width="5"/>
+            <line x1="82" y1="74" x2="148" y2="90" stroke="#A1A1AA" stroke-width="4"/>
+            <circle cx="76" cy="30" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <circle cx="58" cy="54" r="3" fill="#34D399"/>
+        </svg>`,
+      towel_row: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
+          <line x1="42" y1="16" x2="42" y2="92" stroke="#52525B" stroke-width="3"/>
+          <g class="m-row">
+            <line x1="42" y1="48" x2="108" y2="48" stroke="#34D399" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <line x1="54" y1="92" x2="128" y2="42" stroke="#F4F4F5" stroke-width="5"/>
+            <line x1="128" y1="42" x2="104" y2="48" stroke="#34D399" stroke-width="4"/>
+            <circle cx="137" cy="31" r="8" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+          <circle cx="54" cy="92" r="3.5" fill="#34D399"/>
+        </svg>`,
+      pullup: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="45" y1="16" x2="155" y2="16" stroke="#71717A" stroke-width="3.5"/>
+          <g class="m-pullup">
+            <polyline points="82,16 74,36 92,46" stroke="#34D399" stroke-width="4"/>
+            <polyline points="118,16 126,36 108,46" stroke="#34D399" stroke-width="4"/>
+            <line x1="100" y1="42" x2="100" y2="74" stroke="#F4F4F5" stroke-width="5"/>
+            <line x1="100" y1="74" x2="96" y2="96" stroke="#A1A1AA" stroke-width="4"/>
+            <circle cx="100" cy="29" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          </g>
+        </svg>`,
+      snow_angel: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="86" x2="185" y2="86" stroke="#3F3F46" stroke-width="2"/>
+          <path d="M35 84 L115 82 Q138 78 152 68" stroke="#F4F4F5" stroke-width="5"/>
+          <circle cx="162" cy="62" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          <g class="m-angel">
+            <line x1="136" y1="74" x2="94" y2="74" stroke="#34D399" stroke-width="4"/>
+            <circle cx="94" cy="74" r="3" fill="#34D399"/>
+          </g>
+        </svg>`,
+      plank: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="88" x2="185" y2="88" stroke="#3F3F46" stroke-width="2"/>
+          <line x1="34" y1="86" x2="142" y2="62" stroke="#F4F4F5" stroke-width="5"/>
+          <polyline points="142,62 142,86 160,86" stroke="#34D399" stroke-width="4"/>
+          <line x1="78" y1="76" x2="118" y2="67" stroke="#34D399" class="m-plank"/>
+          <circle cx="158" cy="58" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+        </svg>`,
+      leg_raise: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="88" x2="185" y2="88" stroke="#3F3F46" stroke-width="2"/>
+          <line x1="42" y1="84" x2="104" y2="84" stroke="#F4F4F5" stroke-width="5"/>
+          <circle cx="30" cy="81" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          <g class="m-leg">
+            <line x1="104" y1="84" x2="122" y2="26" stroke="#34D399" stroke-width="4.5"/>
+          </g>
+        </svg>`
+    };
+
     const PROGRAM_DATA = {
       phase1: {
         days: [
@@ -529,10 +765,10 @@
             name: '1. Gün',
             focus: 'İtiş & Omuz',
             exercises: [
-              { id: 'p1_1', name: 'Diz Üstü Şınav', sets: '3 Set x 8-10', target: 'Göğüs & Arka Kol', tip: 'Dizler yerde, gövde düz çizgi halinde. Göğsünü yere tam yaklaştırıp kontrollü it. Formu bozma.' },
-              { id: 'p1_2', name: 'Pike Push-Up (Hafif Açı)', sets: '3 Set x 6-8', target: 'Ön & Yan Omuz', tip: 'Kalçanı hafif yukarı kaldırarak ters V pozisyonu al. Başının tepesini ellerinin önüne yaklaştırıp it.' },
-              { id: 'p1_3', name: 'Sandalye Dips (Diz Bükülü)', sets: '3 Set x 8-10', target: 'Arka Kol (Triceps)', tip: 'Eller arkanda sandalye/koltuk kenarında, dizler bükülü. Dirsekleri yanlara açmadan geriye doğru 90 derece bük.' },
-              { id: 'p1_4', name: 'Dead Hang / Kapı Tutuşu', sets: '3 Set x 15 sn', target: 'Kavrama & Ön Kol', tip: 'Barfiks barı varsa sadece tutun ve ayaklarını yerden kes. Yoksa kapı havlusunu sıkıca kavrayıp geriye yaslanarak tutuşunu alıştır.' }
+              { id: 'p1_1', svg: 'knee_pushup', tempo: '2sn İn • 1sn İt', name: 'Diz Üstü Şınav', sets: '3 Set x 8-10', target: 'Göğüs & Arka Kol', tip: 'Dizler yerde, gövde düz çizgi halinde. Göğsünü yere tam yaklaştırıp kontrollü it. Belini çukurlaştırma.' },
+              { id: 'p1_2', svg: 'pike_pushup', tempo: '2sn İn • 1sn İt', name: 'Pike Push-Up (Hafif Açı)', sets: '3 Set x 6-8', target: 'Ön & Yan Omuz', tip: 'Kalçanı hafif yukarı kaldırarak ters V pozisyonu al. Başının tepesini ellerinin biraz önüne yaklaştırıp it.' },
+              { id: 'p1_3', svg: 'bench_dips', tempo: '2sn İn • 1sn İt', name: 'Sandalye Dips (Diz Bükülü)', sets: '3 Set x 8-10', target: 'Arka Kol (Triceps)', tip: 'Eller arkanda sandalye/koltuk kenarında, dizler bükülü. Dirsekleri yanlara açmadan geriye doğru 90 derece bük.' },
+              { id: 'p1_4', svg: 'pullup', tempo: '15sn Sabit Asılma', name: 'Dead Hang / Kapı Tutuşu', sets: '3 Set x 15 sn', target: 'Kavrama & Ön Kol', tip: 'Barfiks barı varsa sadece tutun ve ayaklarını yerden kes. Yoksa kapı havlusunu sıkıca kavrayıp geriye yaslanarak tutuşunu alıştır.' }
             ]
           },
           {
@@ -540,10 +776,10 @@
             name: '2. Gün',
             focus: 'Çekiş & Sırt',
             exercises: [
-              { id: 'p1_5', name: 'Kapı Havlusu Çekişi (Towel Row)', sets: '3 Set x 10-12', target: 'Sırt Kanat & Biceps', tip: 'Sağlam bir havluyu açık kapının iki koluna geçir. Ayaklarını kapı dibine daya, geriye yaslan ve kürek kemiklerini sıkarak kendini çek.' },
-              { id: 'p1_6', name: 'Yerde Ters Kar Meleği', sets: '3 Set x 12-15', target: 'Üst Sırt & Arka Omuz', tip: 'Yüzüstü uzan, göğsünü yerden hafif kaldır. Kollarını baş üzerinden kalçana doğru geniş yay çizerek götür.' },
-              { id: 'p1_7', name: 'Havlu Biceps Çekişi', sets: '3 Set x 10', target: 'Ön Kol (Biceps)', tip: 'Kapı havlusunu avuç içlerin yukarı bakacak şekilde tut. Dirseklerini sabit tutup kendini sadece kollarınla çek.' },
-              { id: 'p1_8', name: 'Plank', sets: '3 Set x 30 sn', target: 'Core / Karın', tip: 'Dirsekler omuz altında, bel çukuru oluşturmadan karın ve kalçayı sıkı tut.' }
+              { id: 'p1_5', svg: 'towel_row', tempo: '1sn Çek • 2sn Bırak', name: 'Kapı Havlusu Çekişi (Towel Row)', sets: '3 Set x 10-12', target: 'Sırt Kanat & Biceps', tip: 'Sağlam bir havluyu açık kapının iki koluna geçir. Ayaklarını kapı dibine daya, geriye yaslan ve kürek kemiklerini sıkarak kendini çek.' },
+              { id: 'p1_6', svg: 'snow_angel', tempo: '2sn Aç • 2sn Kapa', name: 'Yerde Ters Kar Meleği', sets: '3 Set x 12-15', target: 'Üst Sırt & Arka Omuz', tip: 'Yüzüstü uzan, göğsünü yerden hafif kaldır. Kollarını baş üzerinden kalçana doğru geniş yay çizerek götür.' },
+              { id: 'p1_7', svg: 'towel_row', tempo: '1sn Çek • 2sn Bırak', name: 'Havlu Biceps Çekişi', sets: '3 Set x 10', target: 'Ön Kol (Biceps)', tip: 'Kapı havlusunu avuç içlerin yukarı bakacak şekilde tut. Dirseklerini sabit tutup kendini sadece kollarınla çek.' },
+              { id: 'p1_8', svg: 'plank', tempo: '30sn İzometrik', name: 'Plank', sets: '3 Set x 30 sn', target: 'Core / Karın', tip: 'Dirsekler omuz altında, bel çukuru oluşturmadan karın ve kalçayı sıkı tut.' }
             ]
           },
           {
@@ -551,10 +787,10 @@
             name: '3. Gün',
             focus: 'Üst Vücut Karma',
             exercises: [
-              { id: 'p1_9', name: 'Nizami Şınav (Zorlanınca Dizde)', sets: '3 Set x 6-10', target: 'Göğüs & Omuz', tip: 'Nizami şınavla başla, form bozulduğu an dizlerini yere koyup seti tamamla.' },
-              { id: 'p1_10', name: 'Kapı Havlusu Çekişi', sets: '3 Set x 10-12', target: 'Sırt & Kol', tip: 'Çekiş tepe noktasında 1 saniye bekle, inerken 2 saniyede yavaşça bırak.' },
-              { id: 'p1_11', name: 'Elmas Şınav (Diz Üstü)', sets: '2 Set x 8-10', target: 'Arka Kol Kalınlığı', tip: 'Baş ve işaret parmaklarını göğsünün altında birleştir. Dirsekleri gövdeye yakın tutarak arka kolu hedefle.' },
-              { id: 'p1_12', name: 'Yatarak Bacak Kaldırma', sets: '3 Set x 12', target: 'Alt Karın', tip: 'Sırtüstü uzan, belini yere bastırarak bacaklarını düz şekilde kaldırıp yavaşça indir.' }
+              { id: 'p1_9', svg: 'pushup', tempo: '2sn İn • 1sn İt', name: 'Nizami Şınav (Zorlanınca Dizde)', sets: '3 Set x 6-10', target: 'Göğüs & Omuz', tip: 'Nizami şınavla başla, form bozulduğu an dizlerini yere koyup seti tamamla.' },
+              { id: 'p1_10', svg: 'towel_row', tempo: '1sn Çek • 2sn Bırak', name: 'Kapı Havlusu Çekişi', sets: '3 Set x 10-12', target: 'Sırt & Kol', tip: 'Çekiş tepe noktasında 1 saniye bekle, inerken 2 saniyede yavaşça bırak.' },
+              { id: 'p1_11', svg: 'diamond_pushup', tempo: '2sn İn • 1sn İt', name: 'Elmas Şınav (Diz Üstü)', sets: '2 Set x 8-10', target: 'Arka Kol Kalınlığı', tip: 'Baş ve işaret parmaklarını göğsünün altında birleştir. Dirsekleri gövdeye yakın tutarak arka kolu hedefle.' },
+              { id: 'p1_12', svg: 'leg_raise', tempo: '1sn Kaldır • 3sn İndir', name: 'Yatarak Bacak Kaldırma', sets: '3 Set x 12', target: 'Alt Karın', tip: 'Sırtüstü uzan, belini yere bastırarak bacaklarını düz şekilde kaldırıp yavaşça indir.' }
             ]
           }
         ]
@@ -566,10 +802,10 @@
             name: 'Pazartesi',
             focus: 'İtiş (Omuz/Kol)',
             exercises: [
-              { id: 'p2_1', name: 'Pike Push-Up (Omuz Şınavı)', sets: '4 Set x 8-12', target: 'Omuz Genişliği', tip: 'Kalça yüksekte ters V formu. İlerledikçe ellerinin altına kalın kitap koyarak hareket derinliğini artır.' },
-              { id: 'p2_2', name: 'Ayaklar Yüksekte Şınav', sets: '4 Set x 12-15', target: 'Üst Göğüs & Ön Omuz', tip: 'Ayaklarını koltuk veya sandalyeye koy. Üst göğüs ve omuz başlarını dolduran ana harekettir.' },
-              { id: 'p2_3', name: 'Elmas Şınav (Diamond)', sets: '3 Set x 10-15', target: 'Arka Kol Kalınlığı', tip: 'Eller göğüs altında bitişik. Kola yandan bakıldığında kalınlık veren triceps kasını izole eder.' },
-              { id: 'p2_4', name: 'Sandalye Dips (Ayaklar Düz)', sets: '3 Set x 12-15', target: 'Arka Kol Bitiriş', tip: 'Bacaklarını öne düz uzat, inerken 2 saniye frenle ve tepe noktada arka kolu sık.' }
+              { id: 'p2_1', svg: 'pike_pushup', tempo: '2sn İn • 1sn İt', name: 'Pike Push-Up (Omuz Şınavı)', sets: '4 Set x 8-12', target: 'Omuz Genişliği', tip: 'Kalça yüksekte ters V formu. İlerledikçe ellerinin altına kalın kitap koyarak hareket derinliğini artır.' },
+              { id: 'p2_2', svg: 'decline_pushup', tempo: '2sn İn • 1sn İt', name: 'Ayaklar Yüksekte Şınav', sets: '4 Set x 12-15', target: 'Üst Göğüs & Ön Omuz', tip: 'Ayaklarını koltuk veya sandalyeye koy. Üst göğüs ve omuz başlarını dolduran ana harekettir.' },
+              { id: 'p2_3', svg: 'diamond_pushup', tempo: '2sn İn • 1sn İt', name: 'Elmas Şınav (Diamond)', sets: '3 Set x 10-15', target: 'Arka Kol Kalınlığı', tip: 'Eller göğüs altında bitişik. Kola yandan bakıldığında kalınlık veren triceps kasını izole eder.' },
+              { id: 'p2_4', svg: 'bench_dips', tempo: '2sn İn • 1sn İt', name: 'Sandalye Dips (Ayaklar Düz)', sets: '3 Set x 12-15', target: 'Arka Kol Bitiriş', tip: 'Bacaklarını öne düz uzat, inerken 2 saniye frenle ve tepe noktada arka kolu sık.' }
             ]
           },
           {
@@ -577,10 +813,10 @@
             name: 'Salı',
             focus: 'Çekiş (Üçgen Sırt)',
             exercises: [
-              { id: 'p2_5', name: 'Barfiks / Negatif Barfiks', sets: '4 Set x 6-10', target: 'Kanat & Biceps', tip: 'Barfiks varsa avuç içleri sana dönük çek. Çekemiyorsan sandalyeden zıplayıp 4 saniyede yavaşça in.' },
-              { id: 'p2_6', name: 'Kapı Havlusu Tek Kol Çekişi', sets: '4 Set x 10-12', target: 'Sırt Genişliği', tip: 'Barfiks yoksa kapı havlusunu tek elle veya dar tutuşla çekerek kanat kaslarını maksimum gerilime sok.' },
-              { id: 'p2_7', name: 'Havlu Biceps Curl', sets: '3 Set x 10-12', target: 'Ön Kol (Biceps)', tip: 'Avuç içleri tavana dönük, dirsekler sabit. Biceps tepe noktasını sıkarak çek.' },
-              { id: 'p2_8', name: 'Mekik + Plank Süperseti', sets: '3 Tur (20 + 60sn)', target: 'Core & Bel Sıkılaşma', tip: '20 kontrollü mekik sonrası hiç dinlenmeden 60 saniye plank pozisyonunda bekle.' }
+              { id: 'p2_5', svg: 'pullup', tempo: '1sn Çek • 4sn İn', name: 'Barfiks / Negatif Barfiks', sets: '4 Set x 6-10', target: 'Kanat & Biceps', tip: 'Barfiks varsa avuç içleri sana dönük çek. Çekemiyorsan sandalyeden zıplayıp 4 saniyede yavaşça in.' },
+              { id: 'p2_6', svg: 'towel_row', tempo: '1sn Çek • 2sn Bırak', name: 'Kapı Havlusu Tek Kol Çekişi', sets: '4 Set x 10-12', target: 'Sırt Genişliği', tip: 'Barfiks yoksa kapı havlusunu tek elle veya dar tutuşla çekerek kanat kaslarını maksimum gerilime sok.' },
+              { id: 'p2_7', svg: 'towel_row', tempo: '1sn Çek • 3sn İn', name: 'Havlu Biceps Curl', sets: '3 Set x 10-12', target: 'Ön Kol (Biceps)', tip: 'Avuç içleri tavana dönük, dirsekler sabit. Biceps tepe noktasını sıkarak çek.' },
+              { id: 'p2_8', svg: 'plank', tempo: '20 Mekik + 60sn Plank', name: 'Mekik + Plank Süperseti', sets: '3 Tur (20 + 60sn)', target: 'Core & Bel Sıkılaşma', tip: '20 kontrollü mekik sonrası hiç dinlenmeden 60 saniye plank pozisyonunda bekle.' }
             ]
           },
           {
@@ -588,10 +824,10 @@
             name: 'Perşembe',
             focus: 'İtiş (Hacim)',
             exercises: [
-              { id: 'p2_9', name: 'Pike Push-Up (Derin)', sets: '4 Set x 10-12', target: '3D Omuz Başı', tip: 'Omuzları yuvarlaklaştırmak için dirsekleri dışa aşırı açmadan kontrollü inip kalk.' },
-              { id: 'p2_10', name: 'Geniş Tutuş Nizami Şınav', sets: '4 Set x 15+', target: 'Göğüs Genişliği', tip: 'Elleri omuz genişliğinden biraz daha açık yerleştir, göğüs kaslarını tam esnet.' },
-              { id: 'p2_11', name: 'Elmas Şınav', sets: '3 Set x 10-15', target: 'Triceps Hacmi', tip: 'Tükenişe 1 tekrar kala dur, set aralarını 60 saniyede tut.' },
-              { id: 'p2_12', name: 'Sandalye Dips', sets: '3 Set x 15', target: 'Arka Kol Pompa', tip: 'Son sette yapabildiğin maksimum tekrara çık.' }
+              { id: 'p2_9', svg: 'pike_pushup', tempo: '3sn İn • 1sn İt', name: 'Pike Push-Up (Derin)', sets: '4 Set x 10-12', target: '3D Omuz Başı', tip: 'Omuzları yuvarlaklaştırmak için dirsekleri dışa aşırı açmadan kontrollü inip kalk.' },
+              { id: 'p2_10', svg: 'pushup', tempo: '2sn İn • 1sn İt', name: 'Geniş Tutuş Nizami Şınav', sets: '4 Set x 15+', target: 'Göğüs Genişliği', tip: 'Elleri omuz genişliğinden biraz daha açık yerleştir, göğüs kaslarını tam esnet.' },
+              { id: 'p2_11', svg: 'diamond_pushup', tempo: '2sn İn • 1sn İt', name: 'Elmas Şınav', sets: '3 Set x 10-15', target: 'Triceps Hacmi', tip: 'Tükenişe 1 tekrar kala dur, set aralarını 60 saniyede tut.' },
+              { id: 'p2_12', svg: 'bench_dips', tempo: '2sn İn • 1sn İt', name: 'Sandalye Dips', sets: '3 Set x 15', target: 'Arka Kol Pompa', tip: 'Son sette yapabildiğin maksimum tekrara çık.' }
             ]
           },
           {
@@ -599,10 +835,10 @@
             name: 'Cuma',
             focus: 'Çekiş & Postür',
             exercises: [
-              { id: 'p2_13', name: 'Chin-up / Kapı Havlusu Çekişi', sets: '4 Set x 10-12', target: 'Kanat & Ön Kol', tip: 'Haftanın son çekiş gününde maksimum tekrar hacmine odaklan.' },
-              { id: 'p2_14', name: 'Yerde Ters Kar Meleği (Yavaş)', sets: '4 Set x 15', target: 'Arka Omuz & Sırt', tip: 'Kürek kemiklerini birbirine yaklaştır, duruşunu dikleştirir ve omuzu geniş gösterir.' },
-              { id: 'p2_15', name: 'Havlu Biceps Curl', sets: '3 Set x 12', target: 'Kol Kalınlığı', tip: 'İniş fazını 3 saniyeye yayarak ön kolda yanma sağla.' },
-              { id: 'p2_16', name: 'Yatarak Bacak Kaldırma + Plank', sets: '3 Tur (15 + 60sn)', target: 'Alt Karın & Core', tip: 'Bel boşluğunu yere sabitle, nefes kontrolünü koru.' }
+              { id: 'p2_13', svg: 'pullup', tempo: '1sn Çek • 3sn İn', name: 'Chin-up / Kapı Havlusu Çekişi', sets: '4 Set x 10-12', target: 'Kanat & Ön Kol', tip: 'Haftanın son çekiş gününde maksimum tekrar hacmine odaklan.' },
+              { id: 'p2_14', svg: 'snow_angel', tempo: '2sn Aç • 2sn Kapa', name: 'Yerde Ters Kar Meleği (Yavaş)', sets: '4 Set x 15', target: 'Arka Omuz & Sırt', tip: 'Kürek kemiklerini birbirine yaklaştır, duruşunu dikleştirir ve omuzu geniş gösterir.' },
+              { id: 'p2_15', svg: 'towel_row', tempo: '1sn Çek • 3sn İn', name: 'Havlu Biceps Curl', sets: '3 Set x 12', target: 'Kol Kalınlığı', tip: 'İniş fazını 3 saniyeye yayarak ön kolda yanma sağla.' },
+              { id: 'p2_16', svg: 'leg_raise', tempo: '15 Tekrar + 60sn Plank', name: 'Yatarak Bacak Kaldırma + Plank', sets: '3 Tur (15 + 60sn)', target: 'Alt Karın & Core', tip: 'Bel boşluğunu yere sabitle, nefes kontrolünü koru.' }
             ]
           }
         ]
@@ -687,6 +923,8 @@
     }
 
     function openModal(ex) {
+      document.getElementById('modal-visual').innerHTML = EXERCISE_SVGS[ex.svg] || '';
+      document.getElementById('modal-tempo').innerText = `Tempo: ${ex.tempo || 'Kontrollü'}`;
       document.getElementById('modal-title').innerText = ex.name;
       document.getElementById('modal-target').innerText = `Hedef: ${ex.target} • ${ex.sets}`;
       document.getElementById('modal-desc').innerText = ex.tip;
@@ -698,11 +936,9 @@
     }
 
     function render() {
-      // Phase buttons
       document.getElementById('btn-phase1').classList.toggle('active', state.phase === 'phase1');
       document.getElementById('btn-phase2').classList.toggle('active', state.phase === 'phase2');
 
-      // Days
       const days = PROGRAM_DATA[state.phase].days;
       const daySelector = document.getElementById('day-selector');
       daySelector.innerHTML = '';
@@ -715,7 +951,6 @@
         daySelector.appendChild(btn);
       });
 
-      // Exercises
       const activeDay = days.find(d => d.id === state.selectedDayId) || days[0];
       const workoutList = document.getElementById('workout-list');
       workoutList.innerHTML = '';
@@ -751,13 +986,14 @@
         repInput.value = state.reps[ex.id] || '';
         repInput.oninput = (e) => updateRep(ex.id, e.target.value);
 
-        const infoBtn = document.createElement('button');
-        infoBtn.className = 'info-btn';
-        infoBtn.innerText = 'Form';
-        infoBtn.onclick = () => openModal(ex);
+        const thumbBtn = document.createElement('button');
+        thumbBtn.className = 'thumb-btn';
+        thumbBtn.title = 'Animasyonu ve Formu Gör';
+        thumbBtn.innerHTML = EXERCISE_SVGS[ex.svg] || '';
+        thumbBtn.onclick = () => openModal(ex);
 
         right.appendChild(repInput);
-        right.appendChild(infoBtn);
+        right.appendChild(thumbBtn);
         row.appendChild(left);
         row.appendChild(right);
         workoutList.appendChild(row);
@@ -766,7 +1002,6 @@
       document.getElementById('workout-heading').innerText = `${activeDay.name} — ${activeDay.focus}`;
       document.getElementById('workout-progress').innerText = `${doneExCount}/${activeDay.exercises.length}`;
 
-      // Habits
       const habitList = document.getElementById('habit-list');
       habitList.innerHTML = '';
       let doneHabitCount = 0;
