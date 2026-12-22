@@ -81,22 +81,23 @@
       background: var(--surface-elevated);
     }
 
-    /* Segmented Control */
+    /* Segmented Control - 3 Tabs */
     .segmented-control {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 3px;
       margin-bottom: 20px;
+      gap: 2px;
     }
 
     .segment-btn {
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       padding: 8px 4px;
       border-radius: 9px;
@@ -538,6 +539,23 @@
       0%, 100% { transform: rotate(62deg); }
       50% { transform: rotate(0deg); }
     }
+    /* New Arm Animations */
+    @keyframes animCurl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-112deg); }
+    }
+    @keyframes animOverheadTriceps {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-108deg); }
+    }
+    @keyframes animWristCurl {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    @keyframes animReverseWristCurl {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(28deg); }
+    }
 
     .m-pushup { transform-origin: 36px 90px; animation: animPushupPivot 2.6s ease-in-out infinite; }
     .m-decline { transform-origin: 48px 64px; animation: animPushupPivot 2.6s ease-in-out infinite; }
@@ -549,6 +567,11 @@
     .m-angel { transform-origin: 136px 74px; animation: animSnowAngel 2.8s ease-in-out infinite; }
     .m-plank { animation: animPlankPulse 2s ease-in-out infinite; }
     .m-leg { transform-origin: 104px 84px; animation: animLegRaise 2.6s ease-in-out infinite; }
+
+    .m-curl { transform-origin: 96px 56px; animation: animCurl 2.4s ease-in-out infinite; }
+    .m-overhead { transform-origin: 98px 26px; animation: animOverheadTriceps 2.5s ease-in-out infinite; }
+    .m-wrist { transform-origin: 118px 62px; animation: animWristCurl 2.1s ease-in-out infinite; }
+    .m-rev-wrist { transform-origin: 118px 62px; animation: animReverseWristCurl 2.1s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -563,8 +586,9 @@
 
   <!-- Phase Switcher -->
   <div class="segmented-control">
-    <button class="segment-btn active" id="btn-phase1" onclick="setPhase('phase1')">Faz 1: Geçiş (2 Hafta)</button>
-    <button class="segment-btn" id="btn-phase2" onclick="setPhase('phase2')">Faz 2: Ana Program (2 Ay)</button>
+    <button class="segment-btn active" id="btn-phase1" onclick="setPhase('phase1')">Faz 1: Geçiş</button>
+    <button class="segment-btn" id="btn-phase2" onclick="setPhase('phase2')">Faz 2: Ana (2 Ay)</button>
+    <button class="segment-btn" id="btn-arms" onclick="setPhase('arms')">Sadece Kol</button>
   </div>
 
   <!-- Day Selector -->
@@ -634,16 +658,13 @@
       knee_pushup: `
         <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <line x1="15" y1="92" x2="185" y2="92" stroke="#3F3F46" stroke-width="2"/>
-          <!-- Thighs on floor -->
           <line x1="46" y1="92" x2="82" y2="75" stroke="#A1A1AA" stroke-width="4.5"/>
-          <!-- Moving Upper Body -->
           <g class="m-knee">
             <line x1="82" y1="75" x2="142" y2="48" stroke="#F4F4F5" stroke-width="5"/>
             <circle cx="132" cy="54" r="7" fill="#34D399" opacity="0.4"/>
             <line x1="142" y1="48" x2="146" y2="92" stroke="#34D399" stroke-width="4"/>
             <circle cx="158" cy="40" r="8" stroke="#F4F4F5" stroke-width="3"/>
           </g>
-          <!-- Fixed Hand Anchor -->
           <circle cx="146" cy="92" r="3" fill="#34D399"/>
         </svg>`,
       pushup: `
@@ -754,6 +775,77 @@
           <g class="m-leg">
             <line x1="104" y1="84" x2="122" y2="26" stroke="#34D399" stroke-width="4.5"/>
           </g>
+        </svg>`,
+      /* New Arm SVGs */
+      biceps_curl: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="94" y1="30" x2="94" y2="74" stroke="#F4F4F5" stroke-width="5"/>
+          <line x1="94" y1="74" x2="94" y2="100" stroke="#A1A1AA" stroke-width="4.5"/>
+          <circle cx="94" cy="18" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          <!-- Upper arm -->
+          <line x1="96" y1="34" x2="96" y2="56" stroke="#F4F4F5" stroke-width="4"/>
+          <circle cx="98" cy="45" r="5" fill="#34D399" opacity="0.4"/>
+          <!-- Forearm curling up -->
+          <g class="m-curl">
+            <line x1="96" y1="56" x2="126" y2="56" stroke="#34D399" stroke-width="4"/>
+            <rect x="122" y="49" width="8" height="14" rx="2" fill="#34D399"/>
+          </g>
+          <circle cx="96" cy="56" r="2.5" fill="#F4F4F5"/>
+        </svg>`,
+      hammer_curl: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="94" y1="30" x2="94" y2="74" stroke="#F4F4F5" stroke-width="5"/>
+          <line x1="94" y1="74" x2="94" y2="100" stroke="#A1A1AA" stroke-width="4.5"/>
+          <circle cx="94" cy="18" r="7.5" stroke="#F4F4F5" stroke-width="3"/>
+          <line x1="96" y1="34" x2="96" y2="56" stroke="#F4F4F5" stroke-width="4"/>
+          <circle cx="98" cy="47" r="5" fill="#34D399" opacity="0.45"/>
+          <g class="m-curl">
+            <line x1="96" y1="56" x2="126" y2="56" stroke="#34D399" stroke-width="4.5"/>
+            <circle cx="126" cy="56" r="5.5" stroke="#34D399" stroke-width="2.5" fill="#0A0A0A"/>
+            <line x1="126" y1="46" x2="126" y2="66" stroke="#34D399" stroke-width="3"/>
+          </g>
+          <circle cx="96" cy="56" r="2.5" fill="#F4F4F5"/>
+        </svg>`,
+      overhead_triceps: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="100" y1="46" x2="100" y2="82" stroke="#F4F4F5" stroke-width="5"/>
+          <line x1="100" y1="82" x2="100" y2="102" stroke="#A1A1AA" stroke-width="4.5"/>
+          <circle cx="100" cy="36" r="7" stroke="#F4F4F5" stroke-width="3"/>
+          <!-- Upper arm vertical -->
+          <line x1="98" y1="48" x2="98" y2="26" stroke="#F4F4F5" stroke-width="4"/>
+          <circle cx="98" cy="36" r="5" fill="#34D399" opacity="0.35"/>
+          <!-- Forearm extending overhead -->
+          <g class="m-overhead">
+            <line x1="98" y1="26" x2="126" y2="26" stroke="#34D399" stroke-width="4"/>
+            <rect x="122" y="19" width="8" height="14" rx="2" fill="#34D399"/>
+          </g>
+          <circle cx="98" cy="26" r="2.5" fill="#F4F4F5"/>
+        </svg>`,
+      wrist_curl: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Bench / Thigh support -->
+          <rect x="36" y="68" width="84" height="22" rx="4" stroke="#52525B" stroke-width="2" fill="#1C1C1F"/>
+          <!-- Forearm resting palm up -->
+          <line x1="48" y1="62" x2="118" y2="62" stroke="#F4F4F5" stroke-width="6"/>
+          <rect x="70" y="57" width="32" height="10" rx="5" fill="#34D399" opacity="0.4"/>
+          <!-- Hand & Dumbbell curling up -->
+          <g class="m-wrist">
+            <line x1="118" y1="62" x2="146" y2="62" stroke="#34D399" stroke-width="4.5"/>
+            <circle cx="146" cy="62" r="7" fill="#34D399"/>
+          </g>
+          <circle cx="118" cy="62" r="3" fill="#F4F4F5"/>
+        </svg>`,
+      reverse_wrist_curl: `
+        <svg viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="36" y="68" width="84" height="22" rx="4" stroke="#52525B" stroke-width="2" fill="#1C1C1F"/>
+          <line x1="48" y1="62" x2="118" y2="62" stroke="#F4F4F5" stroke-width="6"/>
+          <rect x="72" y="56" width="30" height="8" rx="4" fill="#34D399" opacity="0.4"/>
+          <!-- Hand & Dumbbell extending up -->
+          <g class="m-rev-wrist">
+            <line x1="118" y1="62" x2="146" y2="62" stroke="#34D399" stroke-width="4.5"/>
+            <rect x="140" y="54" width="12" height="16" rx="3" fill="#34D399"/>
+          </g>
+          <circle cx="118" cy="62" r="3" fill="#F4F4F5"/>
         </svg>`
     };
 
@@ -839,6 +931,23 @@
               { id: 'p2_14', svg: 'snow_angel', tempo: '2sn Aç • 2sn Kapa', name: 'Yerde Ters Kar Meleği (Yavaş)', sets: '4 Set x 15', target: 'Arka Omuz & Sırt', tip: 'Kürek kemiklerini birbirine yaklaştır, duruşunu dikleştirir ve omuzu geniş gösterir.' },
               { id: 'p2_15', svg: 'towel_row', tempo: '1sn Çek • 3sn İn', name: 'Havlu Biceps Curl', sets: '3 Set x 12', target: 'Kol Kalınlığı', tip: 'İniş fazını 3 saniyeye yayarak ön kolda yanma sağla.' },
               { id: 'p2_16', svg: 'leg_raise', tempo: '15 Tekrar + 60sn Plank', name: 'Yatarak Bacak Kaldırma + Plank', sets: '3 Tur (15 + 60sn)', target: 'Alt Karın & Core', tip: 'Bel boşluğunu yere sabitle, nefes kontrolünü koru.' }
+            ]
+          }
+        ]
+      },
+      arms: {
+        days: [
+          {
+            id: 'arm_d1',
+            name: 'Kol Günü',
+            focus: 'Biceps, Triceps & Ön Kol',
+            exercises: [
+              { id: 'arm_1', svg: 'biceps_curl', tempo: '1sn Kaldır • 2sn İndir', name: 'Dumbbell Biceps Curl', sets: '3 Set x 8-12', target: 'Biceps', tip: 'Dirseklerini gövdene sabitle, savurmadan kaldır. Tepe noktada 1 saniye sıkıp kontrollü indir.' },
+              { id: 'arm_2', svg: 'overhead_triceps', tempo: '2sn İndir • 1sn İt', name: 'Overhead Triceps Extension', sets: '3 Set x 10-15', target: 'Arka Kol (Uzun Baş)', tip: 'Dambılı başının arkasında tut, dirseklerini kulaklarına yakın ve sabit bırakarak yukarı tam kilitlemeden it.' },
+              { id: 'arm_3', svg: 'hammer_curl', tempo: '1sn Kaldır • 2sn İndir', name: 'Hammer Curl', sets: '3 Set x 10-15', target: 'Brachialis + Ön Kol', tip: 'Avuç içleri birbirine bakacak şekilde (çekiç tutuşu) kaldır. Kola yandan enine kalınlık veren ana harekettir.' },
+              { id: 'arm_4', svg: 'diamond_pushup', tempo: '2sn İn • 1sn İt', name: 'Diamond Push-up', sets: '3 Set x 8-15', target: 'Triceps', tip: 'Baş ve işaret parmaklarını göğsünün altında üçgen şeklinde birleştir. Dirsekleri gövdeye yakın tutarak it.' },
+              { id: 'arm_5', svg: 'wrist_curl', tempo: '1sn Bük • 2sn Aç', name: 'Wrist Curl', sets: '2 Set x 15-20', target: 'Ön Kol İç Tarafı', tip: 'Ön kolunu dizine veya sehpaya avuç içi yukarı bakacak şekilde sabitle. Sadece bileklerini yukarı bükerek sık.' },
+              { id: 'arm_6', svg: 'reverse_wrist_curl', tempo: '1sn Kaldır • 2sn İndir', name: 'Reverse Wrist Curl', sets: '2 Set x 15-20', target: 'Ön Kol Dış Tarafı', tip: 'Ön kolunu avuç içi yere bakacak şekilde sabitle. Hafif ağırlıkla bileğini yukarı kaldırıp yavaşça bırak.' }
             ]
           }
         ]
@@ -938,18 +1047,24 @@
     function render() {
       document.getElementById('btn-phase1').classList.toggle('active', state.phase === 'phase1');
       document.getElementById('btn-phase2').classList.toggle('active', state.phase === 'phase2');
+      document.getElementById('btn-arms').classList.toggle('active', state.phase === 'arms');
 
       const days = PROGRAM_DATA[state.phase].days;
       const daySelector = document.getElementById('day-selector');
       daySelector.innerHTML = '';
 
-      days.forEach(d => {
-        const btn = document.createElement('div');
-        btn.className = `day-pill ${state.selectedDayId === d.id ? 'active' : ''}`;
-        btn.onclick = () => selectDay(d.id);
-        btn.innerHTML = `<span class="day-name">${d.name}</span><span class="day-focus">${d.focus}</span>`;
-        daySelector.appendChild(btn);
-      });
+      if (days.length > 1) {
+        daySelector.style.display = 'flex';
+        days.forEach(d => {
+          const btn = document.createElement('div');
+          btn.className = `day-pill ${state.selectedDayId === d.id ? 'active' : ''}`;
+          btn.onclick = () => selectDay(d.id);
+          btn.innerHTML = `<span class="day-name">${d.name}</span><span class="day-focus">${d.focus}</span>`;
+          daySelector.appendChild(btn);
+        });
+      } else {
+        daySelector.style.display = 'none';
+      }
 
       const activeDay = days.find(d => d.id === state.selectedDayId) || days[0];
       const workoutList = document.getElementById('workout-list');
